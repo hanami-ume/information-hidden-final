@@ -70,6 +70,12 @@ mkdir -p logs && python -m tests.test_equivalence --n_tokens 100 2>&1 | tee logs
 
 如果出现 `MISMATCH FOUND`：不要改代码，把完整输出存进 `results/DEVIATIONS.md`，然后继续后面的步骤。
 
+**(a2) SyncPool 自检。** 必须输出 `ALL OK`（快速分池与参考实现一致、歧义池对前缀封闭、三种方法的文本级往返提取都成功）。
+
+```bash
+python -m tests.test_syncpool 2>&1 | tee logs/syncpool_test.log
+```
+
 **(b) 迷你配置跑通全流程。** 在 GPU 上几分钟即可完成，输出在 `results/quick/`（**不要提交**这个目录）。
 
 ```bash
@@ -98,7 +104,7 @@ python -m experiments.run --config configs/full.yaml --exp all --dry
 | 实验 | 内容 | 估计 GPU 时 |
 |---|---|---|
 | exp1 | 3 模型 × 2 个 top-p × 5 方法 × 200 prompt × 200 token（编码 + 解码） | 6–8 h |
-| exp3 | 3 模型 × 3 方法 × 200 prompt（普通版 + SyncPool 版） | 3–4 h |
+| exp3 | 3 模型 × 3 方法 ×（top-p=0.95 200 prompt + top-p=1.0 100 prompt），每个 prompt 跑普通版 + SyncPool 版 | 5–6 h |
 | exp4 | Qwen-1.5B：SynthID 300 prompt + 隐写脆弱性 3 方法 × 100 prompt × 7 档扰动 | 2–3 h |
 | exp5 | Qwen-1.5B 参数扫描，约 16 个设置 × 100 prompt | 3 h |
 
@@ -169,7 +175,7 @@ results/ENV.json              # 环境信息
 results/NOTES.md              # 第 5 节的自检记录
 results/DEVIATIONS.md         # 如有偏离协议的改动
 figures/*.png                 # 图
-logs/*.log                    # 运行日志（单个文件超过 5 MB 时只保留首尾各 200 行）
+logs/*.log                    # 运行日志（含 equivalence.log、syncpool_test.log；单个文件超过 5 MB 时只保留首尾各 200 行）
 ```
 
 ```bash
