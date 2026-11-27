@@ -150,9 +150,15 @@ def fig_security(res, out):
 
 # ------------------------------------------------------------------- exp3
 def fig_ambiguity(res, out):
-    t = _read(res, "exp3_ambiguity")
-    if t is None:
+    t_all = _read(res, "exp3_ambiguity")
+    if t_all is None:
         return
+    for top_p in sorted(t_all.top_p.unique(), reverse=True):
+        _fig_ambiguity_one(t_all[t_all.top_p == top_p], top_p, out)
+    _fig_capacity_cost(t_all, out)
+
+
+def _fig_ambiguity_one(t, top_p, out):
     models = _models(t)
     methods = [m for m in SECURE if m in set(t.method)]
     fig, axes = plt.subplots(1, len(models), figsize=(4.4 * len(models), 3.6), squeeze=False)
@@ -175,26 +181,35 @@ def fig_ambiguity(res, out):
         ax.set_title(MODEL_LABEL.get(mo, mo))
     axes[0][0].set_ylabel("比例")
     axes[0][0].legend(fontsize=8, loc="center left")
-    fig.suptitle("分词歧义对提取的影响与 SyncPool 的修复效果", y=1.03)
-    fig.savefig(os.path.join(out, "exp3_ambiguity.png"))
+    fig.suptitle(f"分词歧义对提取的影响与 SyncPool 的修复效果 (top-p = {top_p})", y=1.03)
+    fig.savefig(os.path.join(out, f"exp3_ambiguity_p{top_p}.png"))
     plt.close(fig)
 
-    fig, ax = plt.subplots(figsize=(6.5, 3.6))
+
+def _fig_capacity_cost(t, out):
+    """Capacity kept by SyncPool, one panel per top-p (models as series)."""
+    tps = sorted(t.top_p.unique(), reverse=True)
+    methods = [m for m in SECURE if m in set(t.method)]
+    models = _models(t)
+    fig, axes = plt.subplots(1, len(tps), figsize=(5.5 * len(tps), 3.6), squeeze=False, sharey=True)
     w = 0.8 / max(len(models), 1)
-    for i, mo in enumerate(models):
-        d = t[t.model == mo]
-        vals = [d[d.method == m]["capacity_ratio_syncpool_vs_plain"].mean() for m in methods]
-        bars = ax.bar(np.arange(len(methods)) + (i - (len(models) - 1) / 2) * w, vals, w * 0.92,
-                      color=["#257de0", "#f47230", "#00b894", "#6a4ce2"][i % 4], label=MODEL_LABEL.get(mo, mo),
-                      edgecolor="white")
-        _bar_label(ax, bars)
-    ax.axhline(1, color="#191919", lw=1, ls="--")
-    ax.set_xticks(np.arange(len(methods)))
-    ax.set_xticklabels([METHOD_LABEL[m] for m in methods])
-    ax.set_ylabel("嵌入率之比 (SyncPool / 原方法)")
-    ax.set_ylim(0, 1.15)
-    ax.legend(fontsize=8)
-    ax.set_title("SyncPool 的容量代价")
+    for ax, tp in zip(axes[0], tps):
+        for i, mo in enumerate(models):
+            d = t[(t.model == mo) & (t.top_p == tp)]
+            vals = [d[d.method == m]["capacity_ratio_syncpool_vs_plain"].mean() for m in methods]
+            bars = ax.bar(np.arange(len(methods)) + (i - (len(models) - 1) / 2) * w, vals, w * 0.92,
+                          color=["#257de0", "#f47230", "#00b894", "#6a4ce2"][i % 4],
+                          label=MODEL_LABEL.get(mo, mo), edgecolor="white")
+            _bar_label(ax, bars)
+        ax.axhline(1, color="#191919", lw=1, ls="--")
+        ax.set_xticks(np.arange(len(methods)))
+        ax.set_xticklabels([METHOD_LABEL[m] for m in methods])
+        ax.set_ylim(0, 1.15)
+        ax.set_title(f"top-p = {tp}")
+    axes[0][0].set_ylabel("嵌入率之比 (SyncPool / 原方法)")
+    h, l = axes[0][0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=len(l), bbox_to_anchor=(0.5, -0.08), fontsize=9)
+    fig.suptitle("SyncPool 的容量代价", y=1.03)
     fig.savefig(os.path.join(out, "exp3_capacity_cost.png"))
     plt.close(fig)
 
