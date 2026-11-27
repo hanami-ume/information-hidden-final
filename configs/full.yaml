@@ -37,8 +37,12 @@ exp1:
 # "syncpool" = sampler wrapped by SyncPool, receiver parses the text bytes.
 exp3:
   models: [qwen1.5b, gpt2, qwen7b]
-  top_p: [1.0]
+  # top-p matters a lot here: with the full vocabulary (top-p=1.0) the bare-space
+  # token is a candidate and is a prefix of every space-led token, so most tokens
+  # fall into one giant ambiguity pool and SyncPool's capacity collapses.
+  top_p: [0.95, 1.0]
   n_prompts: 200
+  n_prompts_p1.0: 100
   n_tokens: 200
   max_tokens: 2000
   methods:

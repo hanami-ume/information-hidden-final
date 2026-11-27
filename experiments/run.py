@@ -255,7 +255,8 @@ def exp3(ctx: Ctx):
                         "text": text2,
                     }
                     return rec
-                jobs.append((model, tag, c["n_prompts"], fn))
+                n_prompts = c.get(f"n_prompts_p{top_p}", c["n_prompts"])
+                jobs.append((model, tag, n_prompts, fn))
     _run_jobs(ctx, "exp3", jobs)
 
 

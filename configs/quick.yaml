@@ -27,7 +27,8 @@ exp1:
 
 exp3:
   models: [qwen0.5b]
-  top_p: [1.0]
+  top_p: [0.95, 1.0]
+  n_prompts_p1.0: 3
   n_prompts: 6
   n_tokens: 60
   max_tokens: 600

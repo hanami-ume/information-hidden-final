@@ -69,12 +69,13 @@ def fig_capacity(res, out):
                         label="平均熵 (bit/token)")
         axes[0].set_ylabel("嵌入率 (bit/token)")
         axes[0].set_title("嵌入率与平均熵")
-        _grouped(axes[1], d, "utilization", [m for m in methods if m != "hc"] + (["hc"] if "hc" in methods else []), models)
+        _grouped(axes[1], d, "utilization", [m for m in methods if m != "hc"], models)
         axes[1].set_ylabel("熵利用率 (嵌入比特 / 熵)")
         axes[1].axhline(1.0, color="#9a9a9a", lw=1, ls="--")
         axes[1].set_title("熵利用率")
-        axes[0].legend(loc="upper left", fontsize=8, ncol=2)
-        fig.suptitle(f"图: 各方法的容量 (top-p = {top_p})", y=1.02)
+        h, l = axes[0].get_legend_handles_labels()
+        fig.legend(h, l, loc="lower center", ncol=len(l), bbox_to_anchor=(0.5, -0.06), fontsize=9)
+        fig.suptitle(f"各方法的容量 (top-p = {top_p})", y=1.02)
         fig.savefig(os.path.join(out, f"exp1_capacity_p{top_p}.png"))
         plt.close(fig)
 
@@ -87,17 +88,18 @@ def fig_speed(res, out):
     models = _models(d)
     methods = [m for m in ["hc", "discop", "sparsamp", "ads"] if m in set(d.method)]
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
-    _grouped(axes[0], d, "ms_per_token_method", methods, models, fmt="{:.2g}")
+    _grouped(axes[0], d, "ms_per_token_method", methods, models, fmt="{:.3g}")
     axes[0].set_yscale("log")
     axes[0].set_ylabel("采样算法额外开销 (ms/token, 对数)")
     axes[0].set_title("隐写采样本身的耗时 (不含模型前向)")
     ref = [d[d.model == mo]["ms_per_token_model"].mean() for mo in models]
     axes[0].scatter(np.arange(len(models)), ref, marker="_", s=900, color="#191919", zorder=5, label="模型前向 (ms/token)")
-    axes[0].legend(fontsize=8, ncol=2, loc="upper left")
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=len(l), bbox_to_anchor=(0.5, -0.06), fontsize=9)
     _grouped(axes[1], d, "embed_bits_per_s", [m for m in methods if m != "hc"], models, fmt="{:.0f}")
     axes[1].set_ylabel("端到端嵌入速度 (bit/s)")
     axes[1].set_title("端到端嵌入速度 (含模型前向)")
-    fig.suptitle(f"图: 效率对比 (top-p = {d.top_p.iloc[0]})", y=1.02)
+    fig.suptitle(f"效率对比 (top-p = {d.top_p.iloc[0]})", y=1.02)
     fig.savefig(os.path.join(out, "exp1_speed.png"))
     plt.close(fig)
 
@@ -117,11 +119,12 @@ def fig_security(res, out):
                               (axes[1], "text_acc", "字符 n-gram 检测器 (黑盒)")]:
         _grouped(ax, s, metric, methods, models)
         ax.axhline(0.5, color="#191919", lw=1, ls="--")
-        ax.set_ylim(0.3, 1.05)
+        ax.set_ylim(0, 1.08)
         ax.set_ylabel("检测准确率 (5 折交叉验证)")
         ax.set_title(title)
-    axes[0].legend(fontsize=8, ncol=2, loc="upper right")
-    fig.suptitle(f"图: 隐写分析检测准确率 (0.5 = 随机猜测, top-p = {top_p})", y=1.02)
+    h, l = axes[0].get_legend_handles_labels()
+    fig.legend(h, l, loc="lower center", ncol=len(l), bbox_to_anchor=(0.5, -0.06), fontsize=9)
+    fig.suptitle(f"隐写分析检测准确率 (0.5 = 随机猜测, top-p = {top_p})", y=1.02)
     fig.savefig(os.path.join(out, "exp2_detection.png"))
     plt.close(fig)
     if hist is not None:
@@ -140,7 +143,7 @@ def fig_security(res, out):
             ax.set_xlim(0, 14)
         axes[0][0].set_ylabel("密度")
         axes[0][0].legend(fontsize=8)
-        fig.suptitle("图: 载密文本与载体文本的逐 token 自信息分布", y=1.03)
+        fig.suptitle("载密文本与载体文本的逐 token 自信息分布", y=1.03)
         fig.savefig(os.path.join(out, "exp2_surprisal_dist.png"))
         plt.close(fig)
 
@@ -172,7 +175,7 @@ def fig_ambiguity(res, out):
         ax.set_title(MODEL_LABEL.get(mo, mo))
     axes[0][0].set_ylabel("比例")
     axes[0][0].legend(fontsize=8, loc="center left")
-    fig.suptitle("图: 分词歧义对提取的影响与 SyncPool 的修复效果", y=1.03)
+    fig.suptitle("分词歧义对提取的影响与 SyncPool 的修复效果", y=1.03)
     fig.savefig(os.path.join(out, "exp3_ambiguity.png"))
     plt.close(fig)
 
@@ -191,7 +194,7 @@ def fig_ambiguity(res, out):
     ax.set_ylabel("嵌入率之比 (SyncPool / 原方法)")
     ax.set_ylim(0, 1.15)
     ax.legend(fontsize=8)
-    ax.set_title("图: SyncPool 的容量代价")
+    ax.set_title("SyncPool 的容量代价")
     fig.savefig(os.path.join(out, "exp3_capacity_cost.png"))
     plt.close(fig)
 
@@ -228,7 +231,7 @@ def fig_watermark(res, out):
     axes[1].set_ylim(-0.02, 1.05)
     axes[1].set_title("同一扰动下: 水印 vs 隐写")
     axes[1].legend(fontsize=7, loc="center right")
-    fig.suptitle("图: 同一保分布采样机制的两种用途", y=1.02)
+    fig.suptitle("同一保分布采样机制的两种用途", y=1.02)
     fig.savefig(os.path.join(out, "exp4_watermark_vs_stego.png"))
     plt.close(fig)
 
@@ -283,7 +286,7 @@ def fig_sweeps(res, out):
         ax.set_ylabel("嵌入率 (bit/token)")
         ax.legend(fontsize=8)
         ax.set_title("温度 (熵) 对嵌入率的影响")
-    fig.suptitle("图: 参数扫描", y=1.02)
+    fig.suptitle("参数扫描", y=1.02)
     fig.savefig(os.path.join(out, "exp5_sweeps.png"))
     plt.close(fig)
 
@@ -296,7 +299,7 @@ def fig_sweeps(res, out):
         _bar_label(ax, bars)
         ax.set_ylim(0, 1.05)
         ax.set_ylabel("熵利用率")
-        ax.set_title("图: Discop 递归 (Huffman 二叉分解) 的作用")
+        ax.set_title("Discop 递归 (Huffman 二叉分解) 的作用")
         fig.savefig(os.path.join(out, "exp5_discop_variant.png"))
         plt.close(fig)
 
@@ -323,7 +326,7 @@ def fig_entropy_vs_bits(res, out):
         ax.set_title(MODEL_LABEL.get(mo, mo))
     axes[0][0].set_ylabel("嵌入比特数")
     axes[0][0].legend(fontsize=8)
-    fig.suptitle(f"图: 每条载密文本的嵌入量与熵 (top-p = {top_p})", y=1.03)
+    fig.suptitle(f"每条载密文本的嵌入量与熵 (top-p = {top_p})", y=1.03)
     fig.savefig(os.path.join(out, "exp1_entropy_vs_bits.png"))
     plt.close(fig)
 
