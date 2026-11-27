@@ -1,0 +1,73 @@
+# CPU smoke test (~15-25 min on 4 cores). Same code paths as full.yaml, tiny sizes.
+output_dir: results/quick
+
+models:
+  gpt2:
+    path: openai-community/gpt2
+    prompts: data/imdb_context_1000.jsonl
+    chat: false
+    dtype: float32
+  qwen0.5b:
+    path: Qwen/Qwen2.5-0.5B-Instruct
+    prompts: data/instinwild_en_1000.jsonl
+    dtype: float32
+
+exp1:
+  models: [gpt2, qwen0.5b]
+  top_p: [1.0, 0.95]
+  n_prompts: 6
+  n_tokens: 60
+  max_tokens: 600
+  methods:
+    random: {}
+    hc: {k: 3}
+    discop: {n_prompts_p1.0: 3}
+    sparsamp: {block_size: 32}
+    ads: {length: 9}
+
+exp3:
+  models: [qwen0.5b]
+  top_p: [1.0]
+  n_prompts: 6
+  n_tokens: 60
+  max_tokens: 600
+  methods:
+    discop: {}
+    sparsamp: {block_size: 32}
+    ads: {length: 9}
+
+exp4:
+  models: [qwen0.5b]
+  top_p: 1.0
+  n_prompts: 8
+  n_tokens: 60
+  synthid: {key: 20241023, m: 30, ngram_len: 5}
+  n_prompts_fragility: 4
+  edit_rates: [0.0, 0.05, 0.2]
+  stego_methods:
+    sparsamp: {block_size: 32}
+    ads: {length: 9}
+
+exp5:
+  models: [qwen0.5b]
+  n_prompts: 3
+  n_tokens: 60
+  max_tokens: 1200
+  sweeps:
+    - name: sparsamp_block
+      param: block_size
+      values: [16, 32]
+      methods: [sparsamp]
+    - name: ads_length
+      param: length
+      values: [6, 9]
+      methods: [ads]
+    - name: temperature
+      param: temperature
+      values: [0.7, 1.3]
+      methods: [sparsamp]
+      method_kw: {sparsamp: {block_size: 32}}
+    - name: discop_variant
+      param: none
+      values: [0]
+      methods: [discop_base, discop]

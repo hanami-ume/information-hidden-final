@@ -1,0 +1,12 @@
+# Tested: python 3.10-3.13, torch 2.5-2.15, transformers 4.46.3 and 5.24.1
+torch>=2.1
+transformers>=4.46,<5.40      # 5.40 removes the `past_key_values` kwarg we use
+accelerate
+numpy
+scipy
+pandas
+scikit-learn
+matplotlib
+pyyaml
+tabulate
+huggingface_hub
