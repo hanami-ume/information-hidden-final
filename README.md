@@ -10,7 +10,7 @@
 | 核心 3 | Provably Secure Disambiguating Neural Linguistic Steganography（SyncPool，TDSC 2024） | `stego/syncpool.py` |
 | 延伸 | Scalable watermarking for identifying large language model outputs（SynthID-Text，Nature 2024） | `stego/watermark/synthid.py` |
 
-选题理由与实验设计见 [`docs/topic.md`](docs/topic.md)。**在 GPU 集群上复现，请按 [`AGENT.md`](AGENT.md) 操作。**
+选题理由与实验设计见 [`docs/topic.md`](docs/topic.md)。结课报告见 [`report/main.pdf`](report/main.pdf)（LaTeX 源文件 `report/main.tex`，XeLaTeX 编译）。**在 GPU 集群上复现，请按 [`AGENT.md`](AGENT.md) 操作。**
 
 ## 目录
 
