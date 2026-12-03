@@ -1,0 +1,22 @@
+{
+  "0.95": {
+    "steps": 1200,
+    "cand_median": 592.0,
+    "cand_mean": 1124.5291666666667,
+    "pools_median": 41.0,
+    "pools_mean": 78.30916666666667,
+    "largest_pool_mass_mean": 0.6248795370723417,
+    "entropy_per_step": 4.8866027855629985,
+    "pool_entropy_share": 0.42214592831610076
+  },
+  "1.0": {
+    "steps": 1200,
+    "cand_median": 50256.0,
+    "cand_mean": 50256.0,
+    "pools_median": 256.0,
+    "pools_mean": 256.0,
+    "largest_pool_mass_mean": 0.8409240677754591,
+    "entropy_per_step": 5.629001713563502,
+    "pool_entropy_share": 0.13494798728697058
+  }
+}

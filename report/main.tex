@@ -1,0 +1,580 @@
+% !TeX program = xelatex
+\documentclass[11pt,a4paper]{ctexart}
+
+\usepackage[top=2.4cm, bottom=2.4cm, left=2.5cm, right=2.5cm]{geometry}
+\usepackage{graphicx}
+\usepackage{booktabs}
+\usepackage{multirow}
+\usepackage{caption}
+\usepackage{amsmath,amssymb}
+\usepackage{array}
+\usepackage{xcolor}
+\usepackage{listings}
+\usepackage{float}
+\usepackage{hyperref}
+
+\captionsetup{font=small}
+\lstset{
+    basicstyle=\ttfamily\footnotesize,
+    breaklines=true,
+    frame=single,
+    language=Python,
+    numbers=left,
+    numberstyle=\tiny,
+    showstringspaces=false,
+    columns=fullflexible,
+    keywordstyle=\color{blue!70!black},
+    commentstyle=\color{gray},
+}
+\hypersetup{colorlinks=true, linkcolor=blue, urlcolor=blue, citecolor=blue}
+
+\title{基于大语言模型的可证明安全文本隐写：\\从 Discop 到 SyncPool 的复现与比较}
+\author{高安程 \quad 2024302181042}
+\date{}
+
+\begin{document}
+\maketitle
+
+\section{实验目的与选题主线}
+
+本次结课实验围绕课程 002 论文清单中“生成式文本隐写”方向展开。我们选取的主线是：\textbf{用带密钥、且不改变模型输出分布的采样来隐藏信息}。大语言模型生成文本时，每一步都要从下一 token 的概率分布中随机抽取一个 token；如果把这一步所用的随机数换成由密钥和秘密消息共同决定的伪随机数，并且保证换完之后被选中 token 的分布与原分布完全一致，那么载密文本与正常生成的文本在统计上就无法区分。满足这一性质的方法称为可证明安全隐写（provably secure steganography，PSS）。
+
+沿着这条主线，我们选取了四篇彼此衔接的论文进行复现，另取一篇作为延伸。Discop~\cite{discop} 是这一方向第一个在真实语言模型上实用的 PSS 方法，我们把它作为起点和基线。SparSamp~\cite{sparsamp} 针对 Discop 每一步都要对整个候选集合构造分布副本和 Huffman 树、开销随词表增大的问题，提出只用少量稀疏采样点完成嵌入，属于“效率”环节。ADS~\cite{ads} 关注每一步能嵌入多少比特、能否随当步的熵自动调节，属于“容量”环节。SyncPool~\cite{syncpool} 解决的是一个前两者在 token 层面评测时看不到的问题：发送方实际传出的是文本，接收方重新分词后得到的 token 序列可能与发送方不同，此时提取会失败，属于“可用性”环节。作为延伸，SynthID-Text~\cite{synthid} 用同样的“保分布的密钥采样”机制给模型输出加水印，它只需要携带一比特信息（“这段文字由该模型生成”），却要求在文本被改动后仍能检出，与隐写的目标正好相反。
+
+这五个方法有一个共同点：采样器只需要看到当步的概率向量，就能决定选哪个 token。我们据此把它们实现在同一个逐步采样接口下，用同一个生成循环、同一组模型、提示语和消息驱动所有方法，从而在相同条件下回答五个问题：三种 PSS 方法的嵌入率离熵这一上界有多远；每一步的额外计算开销有多大；在统计检测下它们是否确实与正常文本不可区分；接收方只拿到文本时会发生什么，SyncPool 的修复要付出多少容量；以及水印与隐写在同一机制下为何呈现截然不同的鲁棒性。
+
+\section{方法原理}
+
+\subsection{可证明安全隐写与熵上界}
+
+设语言模型在第 $t$ 步给出候选 token 的概率分布 $p_t$，正常生成（载体）从 $p_t$ 中随机采样。隐写算法用共享密钥驱动的伪随机数生成器（PRNG）和消息比特决定所选 token。若对均匀随机的消息，载密 token 的分布 $P_s$ 与载体分布 $P_c$ 相同，即 $P_s = P_c$，则任何检测器区分两者的优势都不超过区分 PRNG 与真随机数的优势，这就是“可证明安全”的含义。
+
+由于所选 token 携带的信息量不可能超过它本身的不确定性，每一步可嵌入比特数的期望上界是当步分布的熵
+\begin{equation}
+H(p_t) = -\sum_{x} p_t(x)\log_2 p_t(x).
+\end{equation}
+因此我们用“熵利用率”（嵌入比特数除以生成过程中各步熵之和）衡量方法离上界还有多远。作为对照，我们还实现了 RNN-Stega~\cite{rnnstega} 中的 Huffman 编码方法（下文记为 HC）：它取概率最高的 $2^k$ 个候选（本实验 $k=3$）按概率建 Huffman 树，由消息比特沿树选择 token。HC 的选择由消息决定而不是按 $p_t$ 采样，分布被改变，因而不是可证明安全的，我们把它作为安全性检测的阳性对照。
+
+\subsection{Discop：分布副本与递归二叉分解}
+
+Discop 的基本思想是把区间 $[0,1)$ 按 $p_t$ 切分给各个 token，然后取一个伪随机数 $r$，并构造 $2^n$ 个等间隔的“副本”点 $r_k = (r + k/2^n) \bmod 1$，$k=0,\dots,2^n-1$。每个点各自落在某个 token 的区间里。只要这 $2^n$ 个点落入的 token 两两不同，就可以用 $n$ 个消息比特选定第 $k$ 个点，接收方看到 token 即可反推出 $k$。由于 $r$ 均匀分布，每个 $r_k$ 也均匀分布，所选 token 的分布仍是 $p_t$。这种“基本版”的问题是：一旦存在一个概率超过 $1/2$ 的 token，两个副本点就会落在同一个 token 上，这一步一比特也嵌不进去。
+
+论文的递归版本先对候选集合建 Huffman 树，把一次多元选择分解为一串二元选择：在树的每个内部结点，以左子树概率 $q$ 和右子树概率 $1-q$ 做一次二元采样，并取 $r$ 与 $r+1/2$ 两个副本点。两点落入不同子树时嵌入一比特，否则沿共同的子树下行。一次二元选择嵌入一比特的概率是
+\begin{equation}
+\Pr[\text{嵌入}] = 2\min(q, 1-q),
+\end{equation}
+它总是不超过该结点的二元熵 $h(q)$，在 $q$ 接近 $1/2$ 时两者接近，在 $q$ 偏斜时差距变大（例如 $q=0.9$ 时前者为 $0.2$，后者为 $0.469$）。我们实现的递归版每一步如下（基本版对应 \texttt{recursive=False} 的分支）：
+
+\begin{lstlisting}
+def step(self, p):
+    tree = HuffmanTree(p)
+    node = tree.root
+    while not tree.is_leaf(node):
+        l, rgt = tree.left[node], tree.right[node]
+        q = tree.w[l] / tree.w[node]
+        r = self.rng.random()
+        c0 = 0 if r < q else 1
+        c1 = 0 if (r + 0.5) % 1.0 < q else 1
+        if c0 != c1:
+            b = self._next_bits(1)
+            child = c0 if b == "0" else c1
+        else:
+            child = c0
+        node = l if child == 0 else rgt
+    return node
+\end{lstlisting}
+
+每一步都要对全部候选建一棵 Huffman 树，计算量与候选集合大小成正比，这正是 SparSamp 要解决的问题。
+
+\subsection{SparSamp：稀疏采样}
+
+SparSamp 把消息按 $l_m$ 比特分组，每组读成一个整数 $k \in [0, n)$，初始 $n = 2^{l_m}$。每一步取伪随机数 $r$，候选的采样点为
+\begin{equation}
+r_i = \left(\frac{i}{n} + r\right) \bmod 1,\quad i = 0,\dots,n-1,
+\end{equation}
+发送方用第 $k$ 个点 $r_k$ 做普通的逆 CDF 采样。$r$ 均匀时 $r_k$ 也均匀，因此所选 token 的分布不变。选定 token 后，只有落在该 token 概率区间内的那些采样点仍然可能是真实消息，$n$ 缩小为这些点的个数 $n'$，$k$ 也被重新编号到 $[0,n')$。接收方看到 token 后能做同样的缩小。当 $n=1$ 时整组消息被唯一确定，接收方解出这一组 $l_m$ 个比特，双方开始下一组。每一步除了概率的累加和之外只做常数次运算，不需要建树，这就是 SparSamp 的效率来源。我们的实现逐行移植自官方代码，编码一步如下：
+
+\begin{lstlisting}
+def step(self, p):
+    r = self.rng.random()
+    cum = p.to(torch.float64).cumsum(0)
+    r_i_m = _func_mrn(self.k_m, self.n_m, r)          # (k/n + r) mod 1
+    nz = (cum > r_i_m).nonzero()
+    token_index = int(nz[0].item()) if len(nz) else len(cum) - 1
+    se0, se1 = _bounds(cum, token_index)              # the token's interval
+    temp0 = ceil((se0 - r) * self.n_m)
+    temp1 = ceil((se1 - r) * self.n_m)
+    if self.k_m + r * self.n_m >= self.n_m:
+        self.k_m = self.k_m - self.n_m - temp0
+    else:
+        self.k_m = self.k_m - temp0
+    self.n_m = temp1 - temp0                          # points left in the interval
+    self._boundary = False
+    if self.n_m == 1:                                 # block fully determined
+        self.blocks_done += 1
+        self.m_index += self.bs
+        self.n_m = 2 ** self.bs
+        self.k_m = int(self._block(self.m_index), 2)
+        self._boundary = True
+    return token_index
+\end{lstlisting}
+
+只有完整的一组才能被接收方解出，因此 SparSamp 的生成必须停在组边界上。我们的生成循环在达到目标长度后继续生成，直到当前组完成为止（上限为最大长度），这一点后面会影响文本长度和安全性分析。
+
+\subsection{ADS：自适应动态采样}
+
+ADS 维护一个“候选消息值”列表，初始为接下来 $L$ 个消息比特的全部 $2^L$ 种取值。每一步用共享的 PRNG 从 $p_t$ 中独立地抽取与列表等长的一串样本，第 $j$ 个候选值“拥有”第 $j$ 个样本。发送方输出真实消息值所拥有的样本，它是一次独立的 $p_t$ 采样，所以分布不变。接收方能复现同一串样本，看到输出 token 后，只保留样本恰好等于该 token 的候选值。当所有幸存候选值的二进制表示有共同前缀时，这些前缀比特就被确定（即完成嵌入），并从候选值中去掉。幸存者过少时，列表通过在末尾追加一个消息比特而加倍。这样每一步确定的比特数自动跟随当步的“意外程度”：输出 token 概率为 $p$ 时，约有 $p$ 比例的候选值幸存，相当于确定约 $-\log_2 p$ 比特，而不需要任何显式的编码树。列表长度 $2^L$ 决定了单步能分辨的上限，也决定了每一步要抽取的样本数。
+
+\subsection{SyncPool：分词歧义与歧义池}
+
+语言模型的分词器通常允许同一段文字有多种切分，例如 ``unable'' 既可以是一个 token，也可以是 ``un'' 与 ``able'' 两个 token。发送方按采样结果输出 token 序列，但实际传送的是文字；接收方只能对文字重新分词，得到的通常是分词器的“标准切分”。一旦与发送方的序列不同，接收方在某一步看到的概率分布和候选位置都与发送方不一致，后续提取全部错位。我们把这种情况称为分词歧义。
+
+SyncPool 在每一步把候选 token 按字节串的前缀关系分成“歧义池”：若一个候选的字节串是另一个候选的前缀，两者属于同一个池（取前缀关系的连通分量）。隐写采样器不再在 token 之间选择，而是在池之间选择，池的概率是其成员概率之和；池内再用双方共享的 PRNG 按成员概率抽取具体 token，这一次抽取不携带消息，只用于让双方保持同步。由于“先按池概率选池、再按池内条件概率选成员”等价于直接按 $p_t$ 选 token，分布不变，任何 PSS 方法套上 SyncPool 后仍然可证明安全。接收方的关键在于：若两个候选都是剩余文字的前缀，则其中一个必然是另一个的前缀，它们必在同一个池中，因此剩余文字唯一确定一个池，接收方就能从池级分布中恢复消息，再用共享 PRNG 复现池内抽取，得到发送方的原始 token。代价是池内那部分熵被用于同步，不再承载消息：
+\begin{equation}
+\text{可嵌入熵} = H(\text{池级分布}) = H(p_t) - \mathbb{E}_{\text{池}}\big[H(\text{池内条件分布})\big].
+\end{equation}
+发送方一步的实现如下，其中 \texttt{inner} 可以是任意一个 PSS 采样器：
+
+\begin{lstlisting}
+def step(self, p, ids):
+    pool_p, pools = build_pools(ids, p, self.tb)   # pools sorted by probability
+    j = self.inner.step(pool_p)                    # the PSS sampler picks a pool
+    return self._inner_pick(p, pools[j])           # shared PRNG picks the member
+\end{lstlisting}
+
+SyncPool 官方代码在实验环境中无法获取，我们按论文自行实现，并为分池写了一个基于“每个词表 token 的所有前缀 token”预计算表的向量化版本：候选 $x$ 所在的池由 $x$ 及其前缀链中最短的那个候选确定，每一步只需一次查表。
+
+\subsection{SynthID-Text：锦标赛采样水印}
+
+SynthID-Text 为每一层 $l=1,\dots,m$ 和前 $H$ 个 token 构成的上下文，用带密钥的哈希给每个词表 token $x$ 分配一个伪随机比特 $g_l(x)\in\{0,1\}$。在每场比赛取两名候选、$g$ 取二值的设定下，一层锦标赛对分布的作用有闭式表达：
+\begin{equation}
+p_l(x) = p_{l-1}(x)\,\big(1 + g_l(x) - \mathbb{E}_{p_{l-1}}[g_l]\big),
+\end{equation}
+叠加 $m$ 层后得到加水印的分布并从中采样。对随机密钥取平均，输出分布等于原分布，但 $g=1$ 的 token 被系统性地偏好。检测时对文本中每个（上下文，token）对计算 $m$ 个 $g$ 值的平均，重复出现的（上下文，token）对只计一次。未加水印文本的 $g$ 值相当于公平硬币，平均分 $s$ 约为 $0.5$，标准差为 $\sqrt{1/(4mn)}$，$n$ 为计分的 token 数，因此可用
+\begin{equation}
+z = \frac{s - 0.5}{\sqrt{0.25/(mn)}}
+\end{equation}
+作为检测统计量。我们取 $m=30$，$H=4$（即 5-gram），按论文描述自行实现。与隐写相比，水印同样把采样的随机性换成了带密钥的伪随机性，但只携带一个比特，并且这个比特由整段文字的统计量累积判定，而不是逐 token 精确恢复。
+
+\section{实验设置}
+
+\subsection{实现方式}
+
+所有方法实现在同一个逐步接口下：编码器每一步拿到当步候选的概率向量（按概率降序排列），返回所选位置；解码器拿到同一个概率向量和观测到的位置，恢复比特。模型封装负责带 KV 缓存的增量前向、温度与 top-p 截断，以及对 EOS 等特殊 token 的屏蔽。屏蔽特殊 token 是为了让所有方法面对同样的定长生成任务；作为载体的随机采样使用的是同一个屏蔽后的分布，因此载体与载密文本之间的比较是公平的。伪随机数使用 Python 的 \texttt{random} 模块（与 SparSamp 官方代码一致）和 PyTorch 的 \texttt{Generator}，每条样本的种子由模型名和提示语编号经 SHA-256 导出，消息比特由该种子生成的 20000 个随机比特给出。
+
+SparSamp 与 ADS 的采样逻辑分别从两篇论文的官方代码包~\cite{sparsampcode,adscode}移植。在相同模型、提示语、消息和种子下，移植版与官方函数输出的 token 序列和提取比特完全相同：SparSamp 在 GPT-2 上分别以 top-p 为 1.0、分组长度 32 和 top-p 为 0.95、分组长度 64 运行，40 至 45 个 token 内嵌入并提取了 192 和 320 比特；ADS 在 Qwen2.5-0.5B-Instruct 上以 $L=9$ 和 $L=12$ 运行，40 个 token 内分别嵌入 109 和 72 比特。Discop、SyncPool 与 SynthID 三者按论文描述自行实现，它们的分布保持性质在第~\ref{sec:security} 节的安全性检验中体现。
+
+\subsection{模型、提示语与参数}
+
+我们使用三个模型。GPT-2（124M 参数）是 SparSamp 论文使用的基础模型，按论文设定以 IMDB 影评片段作为上下文，不使用聊天模板。Qwen2.5-1.5B-Instruct 是主模型，所有实验都在它上面进行。Qwen2.5-7B-Instruct 对应 ADS 论文使用的 7B 级聊天模型。两个 Qwen 模型使用 InstructionWild 数据集中的英文指令作为提示语，并套用聊天模板。GPT-2 与 1.5B 模型以 float32 运行，7B 模型以 bfloat16 运行。提示语取自两篇论文的官方代码包所附数据的前 1000 条。
+
+采样设置包括 top-p 为 1.0（完整词表）和 0.95 两种，温度默认为 1.0。每条载密文本的目标长度为 200 个 token；SparSamp 需要停在组边界上，允许继续生成至多 2000 个 token。方法参数取各论文的默认值：HC 的 $k=3$，SparSamp 的分组长度 $l_m=32$，ADS 的 $L=9$，Discop 默认使用递归版本。
+
+\subsection{实验内容与评价指标}
+
+表~\ref{tab:exps} 列出了五组实验。实验一在三个模型、两种 top-p 下比较五种采样方式，每组 200 条提示语（Discop 在 top-p 为 1.0 时每步要对完整词表建 Huffman 树，耗时过长，减为 100 条），记录嵌入率（比特每 token）、熵利用率、提取成功率、困惑度和耗时。实验二不重新生成文本，而是对实验一的载密文本和同一提示语下的载体文本做隐写分析。实验三让接收方只拿到文本，分别测量直接重新分词提取和 SyncPool 提取的结果。实验四比较 SynthID 水印与隐写在随机替换 token 后的表现。实验五在主模型上扫描各方法的关键参数。
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{实验内容}
+\label{tab:exps}
+\begin{tabular}{@{}p{1.6cm}p{4.1cm}p{8.2cm}@{}}
+\toprule
+实验 & 规模 & 测量内容 \\
+\midrule
+一、容量与效率 & 3 模型 $\times$ 2 种 top-p $\times$ 5 种方法，每组 200 条（Discop 在 top-p=1.0 时 100 条） & 嵌入率、熵利用率、提取成功率、困惑度、算法耗时与模型前向耗时 \\
+二、安全性 & 实验一的全部载密文本与载体文本 & 自信息与熵之差、自信息分布的 KS 检验、白盒与黑盒检测器准确率 \\
+三、分词歧义 & 3 模型 $\times$ 3 种 PSS 方法，top-p=0.95 每组 200 条、top-p=1.0 每组 100 条 & 歧义发生率、直接重分词提取成功率、SyncPool 提取成功率与容量代价 \\
+四、水印与隐写 & Qwen-1.5B：水印 300 条；3 种 PSS 方法各 100 条 & 水印检测随长度的变化；同样比例的随机 token 替换下水印检出率与隐写提取结果 \\
+五、参数扫描 & Qwen-1.5B，每个设置 100 条 & SparSamp 分组长度、ADS 列表规模、采样温度、Discop 是否递归 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+安全性检验使用三类检测手段。第一类是逐 token 统计量：记第 $t$ 步所选 token 的自信息为 $s_t = -\log_2 p_t(x_t)$，忠实采样时 $\mathbb{E}[s_t - H(p_t)] = 0$，我们报告 $s_t - H(p_t)$ 的均值与对应的 $t$ 统计量，并用两样本 Kolmogorov--Smirnov（KS）检验比较载密与载体文本的逐 token 自信息分布。第二类是白盒检测器：它能调用生成模型本身，对每条文本提取自信息的均值、标准差、10\%/50\%/90\% 分位数、$s-H$ 的均值、所选 token 为最高概率 token 的比例、所选位置对数排名的均值以及平均熵共九个特征，用逻辑回归分类。第三类是黑盒检测器：只看文字，用字符 1 至 4-gram 的 TF-IDF 特征加逻辑回归。两种检测器都按提示语分组做 5 折交叉验证，保证同一提示语下的载体与载密文本不会分别出现在训练集和测试集中；准确率 0.5 对应随机猜测。
+
+\subsection{运行环境}
+
+正式实验在一台共享 GPU 服务器上完成，按提示语切成 4 片在 4 张显卡上并行运行；隐写分析、图表绘制和两项补充测量（第~\ref{sec:res-efficiency} 节的单线程采样耗时和第~\ref{sec:res-ambiguity} 节的歧义池统计）在另一台只有 CPU 的机器上完成。软硬件配置见表~\ref{tab:env}。
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{实验软硬件环境}
+\label{tab:env}
+\begin{tabular}{@{}llp{9.2cm}@{}}
+\toprule
+用途 & 项目 & 配置 \\
+\midrule
+\multirow{6}{*}{生成与提取} & GPU & 8 $\times$ NVIDIA GeForce RTX 4090（24 GB），使用其中 4 张 \\
+& CPU & x86\_64，256 个逻辑核心（与其他用户共享） \\
+& 操作系统 & Linux 5.15，glibc 2.35 \\
+& 驱动与 CUDA & 560.35.03，CUDA 12.4 \\
+& Python & 3.10.12 \\
+& 深度学习库 & PyTorch 2.6.0+cu124，Transformers 4.46.3 \\
+\midrule
+\multirow{3}{*}{分析与补充测量} & CPU & Intel Xeon @ 2.10 GHz，4 个逻辑核心 \\
+& Python 库 & PyTorch 2.15.0 (CPU)，NumPy 2.5.3，SciPy 1.18.1，scikit-learn 1.9.1，Matplotlib 3.11.2 \\
+& 报告编译 & XeLaTeX（TeX Live 2023），ctexart \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+正式实验的墙钟时间为：实验一约 7 小时 20 分，实验三约 13 个半小时（中途因共享显卡被占用而中断，换到另外 4 张卡上断点续跑），实验四约 4 小时，实验五约 6 小时 20 分。全部 11000 条样本记录中没有出现运行时错误。
+
+\section{实验结果}
+
+\subsection{提取正确性与容量}
+
+实验一的 24 组条件（3 个模型、2 种 top-p、HC 与三种 PSS 方法）中，接收方拿到发送方的 token 序列后，全部样本都完整提取出了嵌入的比特，提取成功率均为 1.0。SparSamp 在 Qwen-1.5B、top-p 为 0.95 时有 2 条样本生成到 2000 个 token 的上限仍未完成最后一组，这 2 条样本中已完成的组同样被正确提取。
+
+表~\ref{tab:capacity} 给出了各方法的嵌入率和熵利用率，图~\ref{fig:cap-p1} 和图~\ref{fig:cap-p095} 是对应的柱状图，图~\ref{fig:ent-bits} 把 top-p 为 1.0 时的每条文本画成一个点，横轴是该文本各步熵之和，纵轴是嵌入的比特数。三个模型的熵相差很大：GPT-2 在 IMDB 上下文上的平均熵约为 5 至 6 比特每 token，两个指令模型只有 0.9 至 1.9 比特每 token，7B 模型又比 1.5B 模型低。三种 PSS 方法的熵利用率都在 0.80 至 0.96 之间，图~\ref{fig:ent-bits} 中所有的点都在“嵌入量等于熵”这条线下方并紧贴着它。方法之间的排序随模型而变：在高熵的 GPT-2 上 Discop 最高（0.95），在低熵的两个 Qwen 模型上 SparSamp 最高（0.92 至 0.96）；ADS 在三个模型上都略低，在 0.80 至 0.86 之间。
+
+HC 的表现与 PSS 方法截然不同。它在 GPT-2 上只用到不到一半的熵，在 Qwen 上的嵌入率却接近甚至超过了熵本身：Qwen-7B、top-p 为 1.0 时，平均熵为 1.15 比特每 token，HC 实际选出的 token 所在分布的熵为 1.61，嵌入了 2.13 比特每 token。表~\ref{tab:ppl} 的困惑度说明了原因：三种 PSS 方法的困惑度与随机采样的载体基本一致，而 HC 在 GPT-2 上把困惑度从 66.2 压低到 10.5，在 Qwen-7B 上把困惑度从 2.23 抬高到 12.09。
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{各方法的嵌入率（比特每 token）与括号中的熵利用率。熵为载体（随机采样）文本的平均每步熵；HC 的利用率按其自身文本的熵计算。}
+\label{tab:capacity}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+模型 & top-p & 熵 & HC & Discop & SparSamp & ADS \\
+\midrule
+\multirow{2}{*}{GPT-2} & 1.0 & 6.05 & 2.39 (0.47) & 5.75 (0.95) & 5.25 (0.88) & 4.85 (0.81) \\
+ & 0.95 & 5.07 & 2.27 (0.51) & 4.79 (0.94) & 4.64 (0.90) & 4.37 (0.85) \\
+\midrule
+\multirow{2}{*}{Qwen2.5-1.5B} & 1.0 & 1.90 & 2.24 (0.85) & 1.61 (0.87) & 1.66 (0.92) & 1.63 (0.86) \\
+ & 0.95 & 1.33 & 1.42 (1.01) & 1.10 (0.84) & 1.12 (0.96) & 1.11 (0.85) \\
+\midrule
+\multirow{2}{*}{Qwen2.5-7B} & 1.0 & 1.15 & 2.13 (1.32) & 0.96 (0.84) & 1.07 (0.95) & 0.95 (0.83) \\
+ & 0.95 & 0.89 & 1.03 (1.12) & 0.74 (0.81) & 0.86 (0.96) & 0.71 (0.80) \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{各方法生成文本的困惑度（以生成模型自身的截断分布计算）}
+\label{tab:ppl}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+模型 & top-p & 随机采样 & HC & Discop & SparSamp & ADS \\
+\midrule
+\multirow{2}{*}{GPT-2} & 1.0 & 66.15 & 10.45 & 66.68 & 62.92 & 65.40 \\
+ & 0.95 & 33.21 & 8.27 & 33.95 & 36.02 & 34.74 \\
+\multirow{2}{*}{Qwen2.5-1.5B} & 1.0 & 3.70 & 8.31 & 3.61 & 3.46 & 3.72 \\
+ & 0.95 & 2.54 & 3.28 & 2.47 & 2.25 & 2.49 \\
+\multirow{2}{*}{Qwen2.5-7B} & 1.0 & 2.23 & 12.09 & 2.23 & 2.20 & 2.22 \\
+ & 0.95 & 1.86 & 2.42 & 1.88 & 1.86 & 1.86 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp1_capacity_p1.0.png}
+\caption{top-p 为 1.0 时各方法的嵌入率（左，黑色横线为载体文本的平均熵）与熵利用率（右）}
+\label{fig:cap-p1}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp1_capacity_p0.95.png}
+\caption{top-p 为 0.95 时各方法的嵌入率与熵利用率}
+\label{fig:cap-p095}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp1_entropy_vs_bits.png}
+\caption{top-p 为 1.0 时每条载密文本的累计熵（横轴）与嵌入比特数（纵轴），虚线为嵌入量等于熵}
+\label{fig:ent-bits}
+\end{figure}
+
+SparSamp 生成的文本比目标长度略长：GPT-2 上平均 203 个 token，Qwen-1.5B 上 221 至 231 个，Qwen-7B 上 215 至 222 个。其余方法都恰好为 200 个 token。
+
+\subsection{效率}
+\label{sec:res-efficiency}
+
+图~\ref{fig:speed-p095} 和图~\ref{fig:speed-p1} 分别给出 top-p 为 0.95 和 1.0 时，采样算法本身每 token 的耗时（不含模型前向，对数坐标）与端到端的嵌入速度。模型前向在 RTX 4090 上每 token 需要 7.5 至 10 ms（GPT-2）和 22 至 29 ms（两个 Qwen 模型）。top-p 为 0.95 时，除 GPT-2 上的 Discop（1.69 ms）外，各方法的采样耗时都在 0.04 至 0.30 ms 之间，比模型前向小两个数量级，端到端嵌入速度主要由嵌入率决定：GPT-2 上为 319 至 361 比特每秒，Qwen-1.5B 上为 43 至 46 比特每秒，Qwen-7B 上为 27 至 33 比特每秒。
+
+top-p 为 1.0 时候选集合是完整词表（GPT-2 约 5 万个，Qwen 约 15 万个），Discop 的采样耗时升到 66 ms（GPT-2）、185 ms（Qwen-1.5B）和 177 ms（Qwen-7B），是模型前向的 6 至 7 倍，Qwen 上的端到端嵌入速度相应降到 7 和 4 比特每秒，而 SparSamp 和 ADS 仍有 22 至 44 比特每秒。同一组测量中，不嵌入任何信息的随机采样本身也被记录为 9.6 至 104 ms，SparSamp 被记录为 6.4 至 35.6 ms。
+
+为了得到不受其他进程干扰的采样耗时，我们在 CPU 机器上把各采样器单独拿出来，限定单线程，在给定大小的候选集合上测量每一步的耗时。概率向量取 Zipf 型分布（第 $i$ 大的概率正比于 $i^{-1.1}$，再乘以随机扰动后排序），每个设置测量 60 步。结果见表~\ref{tab:bench}。
+
+BENCH_TABLE
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp1_speed_p0.95.png}
+\caption{top-p 为 0.95 时的采样耗时（左，黑色横线为模型前向耗时）与端到端嵌入速度（右）}
+\label{fig:speed-p095}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp1_speed_p1.0.png}
+\caption{top-p 为 1.0 时的采样耗时与端到端嵌入速度}
+\label{fig:speed-p1}
+\end{figure}
+
+\subsection{安全性}
+\label{sec:security}
+
+表~\ref{tab:security} 列出了实验二的全部结果，图~\ref{fig:detect} 是 top-p 为 1.0 时两种检测器的准确率，图~\ref{fig:surprisal} 是三个模型上载体与各方法的逐 token 自信息分布。作为阳性对照的 HC 在所有条件下都被白盒检测器以 0.97 至 1.00 的准确率识别，其 $s-H$ 均值明显偏离 0（$|t|$ 在 24 至 135 之间），自信息分布的 KS 统计量为 0.12 至 0.37。在 GPT-2 上 HC 的自信息集中在 1 至 5 比特，载体则平缓地铺开到 13 比特以上；在 Qwen 上 HC 的低自信息部分（0 至 0.5 比特）明显少于载体。黑盒检测器对 HC 的效果则依赖于模型：在 GPT-2 上准确率为 0.91 和 0.95，在两个 Qwen 模型上只有 0.51 至 0.72。
+
+三种 PSS 方法的白盒检测准确率在 0.41 至 0.54 之间，黑盒检测准确率在 0.47 至 0.56 之间，都在 0.5 附近；$s-H$ 的均值都在 $\pm 0.03$ 比特以内，$|t|$ 不超过 1.5。图~\ref{fig:surprisal} 中三种 PSS 方法的曲线与载体重合。KS 检验大多不显著，但有几处 $p$ 值较小：SparSamp 在 GPT-2 上为 0.015 和 0.013，在 Qwen-1.5B 上 KS 统计量达到 0.061 和 0.054（$p$ 接近 0），此外 Discop 在 Qwen-7B 上（0.011 和 0.012）和 ADS 在 GPT-2、top-p 为 0.95 时（0.011）的 $p$ 值也在 0.01 至 0.04 之间。
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{隐写分析结果。$s-H$ 为所选 token 自信息与当步熵之差的均值（比特），$t$ 为其 $t$ 统计量；KS 为载密与载体逐 token 自信息分布的 KS 统计量，括号内为 $p$ 值；最后两列为白盒与黑盒检测器的 5 折交叉验证准确率。}
+\label{tab:security}
+\begin{tabular}{@{}llcrrcc@{}}
+\toprule
+模型 / top-p & 方法 & $s-H$ & $t$ & KS ($p$) & 白盒准确率 & 黑盒准确率 \\
+\midrule
+\multirow{4}{*}{GPT-2 / 1.0} & HC & $-1.699$ & $-116.2$ & 0.365 ($<10^{-3}$) & 1.000 & 0.953 \\
+ & Discop & $0.028$ & $1.0$ & 0.009 (0.261) & 0.520 & 0.560 \\
+ & SparSamp & $-0.017$ & $-0.9$ & 0.013 (0.001) & 0.518 & 0.498 \\
+ & ADS & $0.012$ & $0.7$ & 0.006 (0.561) & 0.472 & 0.555 \\
+\midrule
+\multirow{4}{*}{GPT-2 / 0.95} & HC & $-1.423$ & $-135.3$ & 0.326 ($<10^{-3}$) & 0.998 & 0.912 \\
+ & Discop & $0.001$ & $0.1$ & 0.006 (0.477) & 0.505 & 0.538 \\
+ & SparSamp & $0.021$ & $1.4$ & 0.015 ($<10^{-3}$) & 0.525 & 0.562 \\
+ & ADS & $0.009$ & $0.6$ & 0.011 (0.020) & 0.492 & 0.500 \\
+\midrule
+\multirow{4}{*}{Qwen-1.5B / 1.0} & HC & $0.427$ & $24.7$ & 0.285 ($<10^{-3}$) & 0.998 & 0.690 \\
+ & Discop & $-0.011$ & $-0.7$ & 0.010 (0.157) & 0.510 & 0.485 \\
+ & SparSamp & $-0.005$ & $-0.6$ & 0.054 ($<10^{-3}$) & 0.510 & 0.505 \\
+ & ADS & $0.007$ & $0.7$ & 0.004 (0.964) & 0.538 & 0.485 \\
+\midrule
+\multirow{4}{*}{Qwen-1.5B / 0.95} & HC & $0.298$ & $35.5$ & 0.144 ($<10^{-3}$) & 0.973 & 0.570 \\
+ & Discop & $-0.006$ & $-1.0$ & 0.007 (0.219) & 0.510 & 0.512 \\
+ & SparSamp & $0.001$ & $0.2$ & 0.061 ($<10^{-3}$) & 0.455 & 0.505 \\
+ & ADS & $0.001$ & $0.1$ & 0.005 (0.709) & 0.455 & 0.518 \\
+\midrule
+\multirow{4}{*}{Qwen-7B / 1.0} & HC & $1.983$ & $77.9$ & 0.334 ($<10^{-3}$) & 0.998 & 0.720 \\
+ & Discop & $0.012$ & $1.1$ & 0.012 (0.035) & 0.405 & 0.550 \\
+ & SparSamp & $0.010$ & $1.3$ & 0.010 (0.042) & 0.512 & 0.512 \\
+ & ADS & $0.010$ & $1.2$ & 0.008 (0.166) & 0.488 & 0.525 \\
+\midrule
+\multirow{4}{*}{Qwen-7B / 0.95} & HC & $0.352$ & $48.1$ & 0.115 ($<10^{-3}$) & 0.973 & 0.510 \\
+ & Discop & $-0.003$ & $-0.7$ & 0.011 (0.013) & 0.522 & 0.468 \\
+ & SparSamp & $-0.003$ & $-0.6$ & 0.005 (0.607) & 0.542 & 0.515 \\
+ & ADS & $0.000$ & $0.0$ & 0.005 (0.596) & 0.492 & 0.475 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp2_detection.png}
+\caption{top-p 为 1.0 时白盒（左）与黑盒（右）检测器的准确率，虚线为随机猜测水平 0.5}
+\label{fig:detect}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp2_surprisal_dist.png}
+\caption{top-p 为 1.0 时载体与各方法载密文本的逐 token 自信息分布}
+\label{fig:surprisal}
+\end{figure}
+
+为了查明 SparSamp 在 Qwen-1.5B 上 KS 统计量偏大的来源，我们把 SparSamp 文本按位置拆开。只取每条文本的前 200 个 token 时，KS 统计量降为 0.011（$p=0.022$，top-p 为 0.95）和 0.005（$p=0.61$，top-p 为 1.0）；第 200 个 token 之后的部分平均自信息只有 0.54 和 0.77 比特，而载体为 1.35 和 1.89 比特。超出部分的 token 大多来自少数几条极长的文本：top-p 为 0.95 时有 2 条文本达到 2000 个 token 的上限，内容分别是无限重复的“, ”和“| |”，其中 92\% 的步熵低于 $10^{-3}$ 比特；top-p 为 1.0 时有 2 条文本长达 1020 和 1942 个 token，分别有 24\% 和 53\% 的步熵低于 $10^{-3}$ 比特。去掉这 4 条长度超过 500 的文本后，第 200 个 token 之后部分的平均自信息为 1.27 和 1.87 比特，与载体接近，整体 KS 统计量降为 0.011（$p=0.010$）和 0.005（$p=0.66$）。此外，Qwen 上 93\% 至 95\%、GPT-2 上 83\% 至 84\% 的 SparSamp 文本长度超过 200 个 token，而载体文本都恰好是 200 个 token。
+
+\subsection{分词歧义与 SyncPool}
+\label{sec:res-ambiguity}
+
+表~\ref{tab:ambiguity} 和图~\ref{fig:amb-p095}、图~\ref{fig:amb-p1} 给出了实验三的结果。这里“歧义”指接收方对文字重新分词后得到的 token 序列与发送方不同。GPT-2 上歧义很常见，top-p 为 0.95 时有 23\% 至 27\% 的文本出现歧义，top-p 为 1.0 时升到 30\% 至 42\%；两个 Qwen 模型上只有 0.5\% 至 5\%。直接用重新分词的序列提取时，出现歧义的文本几乎全部提取失败（例外只有两处：GPT-2、top-p 为 0.95 时 ADS 的 46 条歧义文本中有 1 条成功，Qwen-1.5B、top-p 为 1.0 时 ADS 的 2 条歧义文本中有 1 条成功），没有歧义的文本全部成功。提取失败的文本中，第一处分歧之前的比特仍能被正确恢复，正确前缀平均占嵌入比特的 0 至 76\%。
+
+套上 SyncPool 后，接收方直接从文字的字节流中逐步匹配歧义池，提取成功率在 GPT-2 和 Qwen-1.5B 上为 1.00，在 Qwen-7B 上为 0.99 至 1.00。失败的样本恰好都是文字与 token 字节串不一致的样本：这些文本的末尾生成了一个多字节 UTF-8 字符的前半部分，转成文字时这几个字节被替换掉，接收方拿不到发送方的原始字节。这类样本在各组中占 0 至 2\%。
+
+\begin{table}[htbp]
+\centering
+\footnotesize
+\caption{分词歧义与 SyncPool。歧义率为重新分词后 token 序列与发送方不同的文本比例；直接提取为接收方直接对重新分词的序列提取的成功率；容量比为 SyncPool 嵌入率与不加 SyncPool 时嵌入率之比；池熵占比为池级分布的熵之和与 token 级熵之和的比值。}
+\label{tab:ambiguity}
+\begin{tabular}{@{}llccccc@{}}
+\toprule
+模型 / top-p & 方法 & 歧义率 & 直接提取成功率 & SyncPool 成功率 & 容量比 & 池熵占比 \\
+\midrule
+\multirow{3}{*}{GPT-2 / 0.95} & Discop & 0.270 & 0.730 & 1.000 & 0.392 & 0.413 \\
+ & SparSamp & 0.245 & 0.755 & 1.000 & 0.435 & 0.423 \\
+ & ADS & 0.230 & 0.775 & 1.000 & 0.432 & 0.420 \\
+\multirow{3}{*}{GPT-2 / 1.0} & Discop & 0.420 & 0.580 & 1.000 & 0.100 & 0.123 \\
+ & SparSamp & 0.350 & 0.650 & 1.000 & 0.136 & 0.127 \\
+ & ADS & 0.300 & 0.700 & 1.000 & 0.121 & 0.124 \\
+\midrule
+\multirow{3}{*}{Qwen-1.5B / 0.95} & Discop & 0.010 & 0.990 & 1.000 & 0.823 & 0.868 \\
+ & SparSamp & 0.005 & 0.995 & 1.000 & 0.803 & 0.874 \\
+ & ADS & 0.010 & 0.990 & 1.000 & 0.827 & 0.872 \\
+\multirow{3}{*}{Qwen-1.5B / 1.0} & Discop & 0.010 & 0.990 & 1.000 & 0.109 & 0.128 \\
+ & SparSamp & 0.020 & 0.980 & 1.000 & 0.141 & 0.118 \\
+ & ADS & 0.020 & 0.990 & 1.000 & 0.067 & 0.132 \\
+\midrule
+\multirow{3}{*}{Qwen-7B / 0.95} & Discop & 0.025 & 0.975 & 0.990 & 0.866 & 0.911 \\
+ & SparSamp & 0.020 & 0.980 & 0.995 & 0.882 & 0.911 \\
+ & ADS & 0.015 & 0.985 & 0.995 & 0.872 & 0.905 \\
+\multirow{3}{*}{Qwen-7B / 1.0} & Discop & 0.020 & 0.980 & 0.990 & 0.148 & 0.173 \\
+ & SparSamp & 0.050 & 0.950 & 1.000 & 0.167 & 0.158 \\
+ & ADS & 0.020 & 0.980 & 1.000 & 0.039 & 0.159 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp3_ambiguity_p0.95.png}
+\caption{top-p 为 0.95 时的歧义率（灰）、直接重新分词提取的成功率（斜线）与 SyncPool 提取成功率（实心）}
+\label{fig:amb-p095}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp3_ambiguity_p1.0.png}
+\caption{top-p 为 1.0 时的歧义率、直接提取成功率与 SyncPool 提取成功率}
+\label{fig:amb-p1}
+\end{figure}
+
+SyncPool 的代价体现在容量上（图~\ref{fig:sync-cost}）。top-p 为 0.95 时，Qwen-1.5B 和 Qwen-7B 上 SyncPool 保留了原嵌入率的 80\% 至 88\%，GPT-2 上只保留 39\% 至 43\%；top-p 为 1.0 时三个模型都只剩 4\% 至 17\%。各组的容量比与池熵占比基本一致。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.9\textwidth]{figures/exp3_capacity_cost.png}
+\caption{SyncPool 的嵌入率与不加 SyncPool 时嵌入率之比，左为 top-p 为 1.0，右为 top-p 为 0.95}
+\label{fig:sync-cost}
+\end{figure}
+
+为了看清池的结构，我们在 CPU 机器上用 GPT-2 和 Qwen-1.5B 各取 20 条提示语、每条正常采样 60 步，记录每一步的候选数、池数、最大池的概率以及池级熵占 token 级熵的比例，结果见表~\ref{tab:pools}。
+
+POOL_TABLE
+
+\subsection{水印与隐写}
+
+图~\ref{fig:wm} 左侧是 SynthID 水印在 Qwen-1.5B 上的检测性能随文本长度的变化，每个长度下比较 300 条加水印文本与 300 条同一提示语下的普通文本。长度为 16、32、64、100、150、200 个 token 时，AUC 分别为 0.882、0.947、0.995、0.999、0.999、0.999，在误报率 1\% 时的检出率分别为 0.417、0.650、0.913、0.973、0.987、0.990。加水印文本的平均 $z$ 值从 16 个 token 时的 2.09 增长到 200 个 token 时的 9.75，普通文本的平均 $z$ 值在 0.05 至 0.20 之间。加水印文本的困惑度为 3.70，普通文本为 3.78。
+
+图~\ref{fig:wm} 右侧把水印与隐写放在同一种扰动下比较：对 200 个 token 的文本，随机选取一定比例的位置，把这些位置上的 token 换成词表中随机的 token。水印在误报率 1\% 时的检出率随替换比例 0、1\%、2\%、5\%、10\%、20\%、30\%、50\% 依次为 0.990、0.990、0.987、0.977、0.963、0.707、0.273、0.023。隐写则在 1\% 的替换比例下（即每条文本替换 2 个 token）就几乎全部提取失败，三种方法的完整提取率为 0 至 0.01（表~\ref{tab:fragility}）。表中“正确前缀比例”是从开头起连续正确的比特数占嵌入比特数的比例，“比特一致率”是解出的比特中与原消息逐位相同的比例。
+
+\begin{table}[htbp]
+\centering
+\small
+\caption{随机替换 token 后隐写提取的结果（Qwen-1.5B，top-p 为 1.0，每种方法 100 条文本）}
+\label{tab:fragility}
+\begin{tabular}{@{}lcccccc@{}}
+\toprule
+ & \multicolumn{2}{c}{Discop} & \multicolumn{2}{c}{SparSamp} & \multicolumn{2}{c}{ADS} \\
+\cmidrule(lr){2-3}\cmidrule(lr){4-5}\cmidrule(l){6-7}
+替换比例 & 正确前缀 & 比特一致 & 正确前缀 & 比特一致 & 正确前缀 & 比特一致 \\
+\midrule
+0 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 & 1.000 \\
+1\% & 0.292 & 0.640 & 0.258 & 0.258 & 0.240 & 0.240 \\
+2\% & 0.172 & 0.583 & 0.124 & 0.125 & 0.102 & 0.102 \\
+5\% & 0.072 & 0.532 & 0.041 & 0.044 & 0.036 & 0.036 \\
+10\% & 0.034 & 0.523 & 0.010 & 0.013 & 0.008 & 0.008 \\
+20\% & 0.020 & 0.507 & 0.003 & 0.007 & 0.004 & 0.004 \\
+30\% & 0.012 & 0.506 & 0.000 & 0.002 & 0.002 & 0.002 \\
+\bottomrule
+\end{tabular}
+\end{table}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp4_watermark_vs_stego.png}
+\caption{左：SynthID 水印的 AUC 与误报率 1\% 时的检出率随文本长度的变化；右：随机替换 token 后水印的检出率与三种隐写方法的完整提取率、正确前缀比例}
+\label{fig:wm}
+\end{figure}
+
+\subsection{参数扫描}
+
+实验五在 Qwen-1.5B、top-p 为 1.0 上进行，结果见图~\ref{fig:sweeps} 与图~\ref{fig:discop-var}。ADS 的初始长度 $L$ 取 4、6、9、12、15 时，熵利用率为 0.653、0.777、0.858、0.868、0.869，每步采样耗时为 0.70、0.77、0.86、2.11、7.41 ms。SparSamp 的分组长度取 8、16、32、64 比特时，熵利用率为 0.762、0.852、0.918、0.972，平均文本长度为 203、206、234、222 个 token。采样温度取 0.7、1.0、1.3 时，平均熵约为 0.8、1.9、9.2 比特每 token；Discop 的熵利用率随温度升高而上升（0.784、0.866、0.970），SparSamp 随温度升高而下降（0.958、0.918、0.834），ADS 先升后降（0.789、0.858、0.668），温度 1.3 时 ADS 每 token 嵌入 6.1 比特，而熵为 9.2 比特。温度 0.7 时 SparSamp 的平均文本长度为 273 个 token，有 1 条达到 4000 个 token 的上限。Discop 去掉递归、只用基本的分布副本时，熵利用率从 0.866 降到 0.431，每步采样耗时从 172 ms 降到 0.59 ms。
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=\textwidth]{figures/exp5_sweeps.png}
+\caption{左：ADS 初始长度 $L$ 对熵利用率的影响（标注为每步采样耗时）；中：SparSamp 分组长度对熵利用率的影响（标注为平均文本长度）；右：采样温度对嵌入率的影响，虚线为平均熵}
+\label{fig:sweeps}
+\end{figure}
+
+\begin{figure}[htbp]
+\centering
+\includegraphics[width=0.5\textwidth]{figures/exp5_discop_variant.png}
+\caption{Discop 基本版（无递归）与递归版的熵利用率}
+\label{fig:discop-var}
+\end{figure}
+
+\section{结果分析}
+
+\subsection{三种方法如何逼近熵上界}
+
+三种 PSS 方法损失容量的位置各不相同，这决定了它们在不同模型上的排序。
+
+Discop 的损失发生在每一个 Huffman 结点上。一次二元选择的嵌入概率是 $2\min(q,1-q)$，而该结点的信息量是 $h(q)$，二者之比在 $q$ 接近 $1/2$ 时接近 1，在 $q$ 偏斜时迅速下降。GPT-2 的分布平坦，Huffman 树的大多数结点接近均衡，所以 Discop 在 GPT-2 上达到 0.95 的利用率；指令模型的分布往往由一个概率很高的 token 主导，根结点的 $q$ 很偏，这一步本来的熵就有相当一部分无法利用，利用率降到 0.81 至 0.87。温度扫描从另一个方向验证了这一点：温度 1.3 把 Qwen 的分布拉平到 9.2 比特每 token，Discop 的利用率随之升到 0.97；温度 0.7 让分布更尖锐，利用率降到 0.78。基本版只在最大概率不超过 $1/2^n$ 时才能嵌入 $n$ 比特，在主导 token 普遍存在的指令模型上大多数步一比特也嵌不进去，利用率只有递归版的一半（0.431 对 0.866），可见递归的 Huffman 分解是 Discop 能在实际模型上工作的关键。
+
+SparSamp 的损失发生在每一组的末尾。我们用实验五的数据估算每组损失的比特数，即（各步熵之和减去嵌入比特数）除以组数：分组长度为 8、16、32、64 时，每组分别损失约 2.5、2.8、2.9、1.9 比特，大致是一个常数。原因在于一组消息由最后一个 token 收尾时，该 token 的概率区间里往往只剩下一个采样点，但这个 token 本身携带的随机性通常超过这一组剩余的不确定性，多出来的部分不会顺延到下一组，被直接丢弃。每组固定损失两三个比特，分组越长，这部分损失占比越小，所以利用率随分组长度上升，这也是 SparSamp 在低熵的 Qwen 上反而优于 Discop 的原因：它没有逐结点的损失，只有逐组的损失。同样的推算放到温度扫描上，温度 0.7、1.0、1.3 时每组分别损失约 1.4、2.9、6.4 比特，损失随每 token 熵增大而增大，与“丢掉的是最后一个 token 的多余随机性”这一解释吻合；温度 1.3 时一组 32 比特只需三四个 token 就能完成，每组丢掉的部分相对就很可观。代价是文本必须停在组边界上：分组越长，最后一组需要的 token 越多，文本超出目标长度越多。
+
+ADS 的损失有两个来源。第一，列表规模 $2^L$ 限制了一步最多能分辨多少比特：输出 token 的自信息超过约 $L$ 比特时，幸存者已经少到只剩一个，多出的意外程度无法转化为比特。温度 1.3 时平均熵 9.2 比特，超过 $L=9$，ADS 的嵌入率因此封顶在 6.1 比特每 token，利用率掉到 0.668。第二，比特只有在所有幸存者共享前缀时才被确定，若生成在幸存者尚未统一时结束，这部分不确定性就没有转化为嵌入的比特。$L$ 从 4 增大到 9 时，利用率从 0.65 升到 0.86，再往上几乎不变（0.868、0.869），而每步要抽取的样本数随 $2^L$ 增长，采样耗时从 0.86 ms 增加到 7.41 ms。$L=9$ 正处在利用率饱和、耗时尚未增长的拐点上，这与论文选用的默认值一致。
+
+HC 在 Qwen 上的嵌入率超过熵，这并不是“容量更高”，而恰恰是分布被改变的直接表现。HC 总是在前 8 个候选之间按消息比特选择，模型很有把握的时候（最大概率接近 1），它仍然以可观的概率选中排名靠后的 token，于是文本的困惑度从 2.23 升到 12.09，熵也被抬高。在 GPT-2 上情况相反：HC 把选择限制在前 8 个候选里，丢掉了长尾，困惑度从 66 降到 10。两种方向的偏差都会被检测到。
+
+模型之间的差异主要来自熵。指令微调后的 Qwen 每 token 只有 1 至 2 比特的熵，比 GPT-2 低 3 至 6 倍，而 7B 模型比 1.5B 模型更确定。对隐写而言，回答质量更好、更确定的模型反而能藏的信息更少，这是用指令模型做隐写时必须接受的取舍。
+
+\subsection{效率与测量的可靠性}
+
+Discop 每一步都要对全部候选建一棵 Huffman 树，并沿树逐层采样，计算量至少与候选数成正比。top-p 为 0.95 时，Qwen 的候选集合通常只有几个到几十个 token，Discop 的耗时可以忽略；GPT-2 的分布平坦，截断后仍保留上千个候选，Discop 的耗时随之升到 1.69 ms；在完整词表上，Qwen 的 15 万个候选使得每步要 180 ms 左右，远超模型前向。我们的实现是纯 Python 的，绝对数值比论文的编译实现大，但“开销随候选数线性增长、每步都要重建”这一性质与实现语言无关，SparSamp 正是针对这一点设计的。
+
+top-p 为 1.0 时的集群测量中，不做任何嵌入的随机采样被记录为 9.6 至 104 ms，比 top-p 为 0.95 时高出两三个数量级，SparSamp 也被记录为 6 至 36 ms。随机采样在 15 万维向量上只需要一次累加和与一次二分查找，不可能这么慢。这台服务器有 256 个逻辑核心并与其他用户共享，PyTorch 在 CPU 上对大向量的运算默认开启多线程，4 个分片进程同时运行时线程之间争抢核心，单次运算的耗时被严重放大，而对小向量的运算不触发多线程，因此 top-p 为 0.95 的数据不受影响。单线程的补充测量（表~\ref{tab:bench}）排除了这一干扰：BENCH_ANALYSIS
+
+\subsection{安全性检验说明了什么}
+
+三种 PSS 方法在所有条件下都没有被两种检测器区分出来，$s-H$ 的均值也与 0 没有显著差异，这与 $P_s=P_c$ 的理论结论一致。HC 作为阳性对照被白盒检测器几乎完全识别，说明检测流程本身有足够的灵敏度，PSS 方法的 0.5 准确率不是因为检测器太弱。
+
+黑盒检测器的结果则提醒我们评估方式的重要性。在 Qwen 上，HC 的困惑度已经翻了几倍，黑盒检测器的准确率却只有 0.51 至 0.72，在 Qwen-7B、top-p 为 0.95 时几乎是随机猜测。只看文字表面的字符统计，捕捉不到“模型本来很确定、却选了一个不太可能的词”这类偏差；如果只用这样的检测器评估，一个明显不安全的方法也会显得“安全”。能调用生成模型的白盒检测器才是检验分布保持性质的合适工具。
+
+SparSamp 在 Qwen-1.5B 上的 KS 偏差不是分布被改变，而是生成过程被拉长后进入了模型的退化区域。SparSamp 只有在一组完成后才能停下，而一组的完成需要累积足够的熵。模型一旦陷入“, , , ”这类重复循环，每一步的熵接近 0，采样点不再减少，这一组永远完成不了，文本就一直延长到上限，而在本实验屏蔽了 EOS 的设定下模型也无法自行结束。这些低熵 token 与载体前 200 个 token 的自信息分布自然不同。去掉 4 条极长文本后 KS 统计量回到与其他方法相同的水平，就是这一解释的直接证据。由此也可以看出一个通用的问题：SparSamp 的结束时刻取决于消息与随机数，与载体文本的结束方式不同，在我们的协议里载体都恰好是 200 个 token，而 SparSamp 文本有 83\% 至 95\% 更长，单凭长度就能区分。我们的两种检测器使用的都是长度无关的特征，所以准确率仍在 0.5 附近，但在实际部署中，结束规则必须与正常生成保持一致，例如让 EOS 也参与采样，否则长度本身就是一个泄露信息的侧信道。
+
+其余几处 $p$ 值在 0.001 至 0.04 之间的 KS 结果（SparSamp 在 GPT-2 上、Discop 在 Qwen-7B 上、ADS 在 GPT-2 上等）没有一致的方向，也没有在对应的白盒检测中体现出来。KS 检验假定各个 token 相互独立，而同一条文本内的 token 共享提示语和上文，自信息彼此相关，数万个 token 实际包含的独立信息远少于其个数，$p$ 值会系统性地偏小。为了确认这一点，我们把同一条件下的载体文本按提示语随机分成两半，对两半做同样的 KS 检验，6 个条件各重复 20 次：在这 120 次“载体对载体”的检验中，有 47\% 的 $p$ 值低于 0.05，39\% 低于 0.01。也就是说，即使两组文本来自完全相同的分布，逐 token 的 KS 检验也经常给出“显著”的结果。因此单独一个较小的 KS $p$ 值不能作为分布不同的证据，需要结合偏差的方向、$s-H$ 的均值和按文本分组的检测器一起判断；SparSamp 在 Qwen-1.5B 上的偏差之所以值得单独分析，是因为它的统计量比其他条件大了五倍，并且有明确的来源。
+
+\subsection{分词歧义为何在 GPT-2 上更严重，SyncPool 的代价从何而来}
+
+歧义率在 GPT-2 上远高于 Qwen，且在 top-p 为 1.0 时比 0.95 时更高。两点都指向同一个原因：歧义来自模型采样出了分词器不会这样切分的 token 组合，而这种组合几乎总是低概率的。语言模型在训练时只见过标准切分，标准切分的 token 序列概率高；熵越高、保留的长尾越多，采到非标准切分的机会就越大。GPT-2 的熵是 Qwen 的 3 至 6 倍，top-p 为 1.0 又保留了完整的长尾，因此歧义最多。一旦出现歧义，接收方在第一处分歧之后看到的分布和位置都不对，后面的比特全部错误；这时正确前缀比例的大小只取决于第一处分歧出现得早还是晚。
+
+SyncPool 的容量代价等于池内熵所占的比例，表~\ref{tab:ambiguity} 中容量比与池熵占比基本相等说明了这一点。池熵占比则由池的结构决定。top-p 为 1.0 时，所有单字节 token 都在候选里，每个单字节 token 都是以该字节开头的所有 token 的前缀，于是整个词表被归并成最多 256 个池（GPT-2 上每一步都恰好是 256 个），最大的池平均占去 84\% 的概率，几乎所有熵都被锁在池内，只剩 12\% 至 17\% 可用于嵌入。POOL_ANALYSIS
+
+这一结果说明 SyncPool 的代价与歧义的严重程度是一致的：在 Qwen 上歧义少，SyncPool 的损失也小，在 top-p 为 0.95 时以不到 20\% 的容量换来了 100\% 的提取成功率；在 GPT-2 上歧义多，代价也大。对实际系统来说，SyncPool 与 top-p 截断应当配合使用，截掉长尾既去掉了最容易造成歧义的低概率 token，也打散了由单字节 token 串起来的巨型池。SyncPool 剩下的失败全部来自末尾被截断的多字节字符，这已经是文字与字节之间的转换问题，可以通过只在完整字符处结束生成来避免。
+
+\subsection{同一机制、两种目标}
+
+水印和隐写都用带密钥的伪随机性替代了采样的随机性，也都不改变输出分布（水印文本的困惑度 3.70 与普通文本的 3.78 相当），但它们对扰动的反应完全相反，根源在于信息在文本中的组织方式。
+
+水印只携带一比特，这一比特由全文 $n$ 个位置的 $g$ 值平均来判定，每个位置都提供一份独立的弱证据，证据随长度累积，$z$ 值从 16 个 token 的 2.09 增长到 200 个 token 的 9.75。替换一个 token 只会破坏以它为结尾、以及以它为上下文的那几个位置的 $g$ 值。在 5-gram 的设定下，一次替换影响该 token 本身和其后 4 个 token 的计分，替换比例为 $\rho$ 时，仍保持完好的计分位置约占 $(1-\rho)^5$，平均 $z$ 值也按这个比例下降。以 200 个 token 时的 9.75 为起点，$\rho$ 为 10\%、20\%、30\%、50\% 时预计的平均 $z$ 值分别约为 5.8、3.2、1.6、0.3。在 1\% 误报率对应约 2.33 的阈值下，这几个值对应的检出率依次接近 1、约 0.8、约 0.25、约 0.02，与实测的 0.963、0.707、0.273、0.023 基本吻合。
+
+隐写携带数百比特，每一比特都要精确恢复，而解码器的状态是逐步串联的：SparSamp 的采样点集合、ADS 的候选列表、Discop 的 PRNG 位置都依赖于此前每一步的观测。任何一处 token 被替换，此后的状态就全部错位，因此正确前缀只能延伸到第一处替换为止。若 $k$ 处替换均匀随机地分布在文本中，第一处替换的位置平均落在全文的 $1/(k+1)$ 处：1\% 的替换比例对应 $k=2$，期望为 0.33，实测正确前缀比例为 0.24 至 0.29；5\% 对应 $k=10$，期望为 0.09，实测为 0.036 至 0.072。实测值系统性地偏低，是因为比特的确定滞后于 token 的生成：SparSamp 要等一组完成、ADS 要等幸存者统一前缀，才把这些比特计为已嵌入，第一处替换之前生成的 token 中，有一部分所携带的比特还没有被确定就被打断了。Discop 的比特一致率在扰动后稳定在 0.5 附近，而另两种方法的一致率与正确前缀比例相同。这是因为 Discop 的解码器在失步后仍然每步照常输出比特，这些比特相当于随机猜测，与原消息有一半相同；SparSamp 和 ADS 失步后几乎不再产生完整的组或共同前缀，解出的比特数本身就很少。
+
+这组对比说明，隐写追求的是容量和不可检测性，对信道的完整性要求极高；水印牺牲了容量，把一比特分散到全文，从而获得了鲁棒性。若要让隐写在可能被改写的信道上工作，需要在消息层面引入纠错与重同步，而这会占用本就有限的熵。
+
+\section{学习心得与结论}
+
+本次复现最大的收获，是把一个看似分散的研究方向收拢到了一个统一的视角下。五篇论文的方法各有名目，但放进同一个逐步采样接口之后，它们的差别只在于“如何把消息比特映射到采样所用的随机数”：Discop 用等间隔副本，SparSamp 用稀疏采样点，ADS 用并行的独立样本，SyncPool 改变的是被采样的对象，SynthID 则把随机数用来携带一个鲁棒的比特。“不改变分布”这一约束决定了安全性，“如何映射”决定了容量与效率。理解了这一点，再读这一方向的新论文时，可以先问它在映射上做了什么改动，损失又出现在哪里。
+
+第二个收获来自论文之外的系统问题。三种 PSS 方法在 token 层面的评测中都表现完美，提取成功率为 1.0，检测准确率为 0.5，但一旦考虑完整的通信过程，问题就接连出现：接收方拿到的是文字而不是 token，GPT-2 上有四分之一以上的文本因此无法提取；SparSamp 必须停在组边界上，结束时刻与载体不同，遇到模型的重复循环时甚至停不下来；文字在多字节字符处被截断时，连 SyncPool 也无能为力。这些问题都不改变“采样分布等于模型分布”这一结论，却实实在在地决定了方法能否被使用。可证明安全的“可证明”只覆盖了模型中被形式化的那一部分，系统其余部分的每一个环节都可能成为新的泄露点。
+
+第三个收获是关于评估本身。HC 在 Qwen 上的困惑度翻了几倍，黑盒检测器却几乎认不出来；Discop 在完整词表上每步的开销是模型前向的六七倍；共享服务器上的计时会因为线程争抢而失真。这些都提醒我们，一个结论是否成立，取决于用什么样的检测器、在什么条件下测量。以 HC 作为阳性对照、按提示语分组做交叉验证、用单线程补充测量来核对计时，这些做法在本实验中都改变了我们对数据的解读。
+
+总结来说，三种 PSS 方法在 GPT-2 与两个 Qwen 模型上都实现了与普通采样不可区分的载密文本，熵利用率在 0.80 至 0.96 之间。Discop 在高熵模型上利用率最高，但开销随候选数线性增长；SparSamp 以每组固定两三个比特的损失换来了与候选数无关的开销，在低熵的指令模型上利用率最高，但文本必须停在组边界上；ADS 的开销随列表规模增长，在 $L=9$ 时利用率达到饱和，并在熵超过 $L$ 时封顶。分词歧义在高熵的 GPT-2 上会让四分之一以上的文本提取失败，SyncPool 将成功率恢复到 0.99 以上，在 top-p 为 0.95 的 Qwen 上只付出不到 20\% 的容量。SynthID 水印与隐写共享同一机制，前者在 10\% 的随机替换下仍有 0.96 的检出率，后者在 1\% 的替换下即已无法完整提取，两者的差别源于一比特分散于全文和数百比特逐步串联这两种不同的信息组织方式。
+
+\begin{thebibliography}{99}
+\bibitem{discop} J. Ding, K. Chen, Y. Wang, et al. Discop: Provably secure steganography in practice based on ``distribution copies''. In \emph{IEEE Symposium on Security and Privacy (S\&P)}, 2023.
+\bibitem{sparsamp} Y. Wang, et al. SparSamp: Efficient provably secure steganography based on sparse sampling. In \emph{USENIX Security Symposium}, 2025.
+\bibitem{ads} Pang, Bai, et al. Provable secure steganography based on adaptive dynamic sampling. In \emph{USENIX Security Symposium}, 2026.
+\bibitem{syncpool} Y. Qi, K. Chen, K. Zeng, W. Zhang, N. Yu. Provably secure disambiguating neural linguistic steganography. \emph{IEEE Transactions on Dependable and Secure Computing}, 2024.
+\bibitem{synthid} S. Dathathri, et al. Scalable watermarking for identifying large language model outputs. \emph{Nature}, 634: 818--823, 2024.
+\bibitem{rnnstega} Z. Yang, X. Guo, Z. Chen, Y. Huang, Y.-J. Zhang. RNN-Stega: Linguistic steganography based on recurrent neural networks. \emph{IEEE Transactions on Information Forensics and Security}, 14(5): 1280--1295, 2019.
+\bibitem{sparsampcode} SparSamp artifact. Zenodo, \url{https://doi.org/10.5281/zenodo.15025436}.
+\bibitem{adscode} ADS artifact. Zenodo, \url{https://doi.org/10.5281/zenodo.18152848}.
+\end{thebibliography}
+
+\end{document}

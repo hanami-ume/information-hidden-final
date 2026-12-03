@@ -84,9 +84,13 @@ def fig_speed(res, out):
     t = _read(res, "exp1_main")
     if t is None:
         return
-    d = t[t.top_p == t.top_p.max()]
+    for top_p in sorted(t.top_p.unique(), reverse=True):
+        _fig_speed_one(t[t.top_p == top_p], top_p, out)
+
+
+def _fig_speed_one(d, top_p, out):
     models = _models(d)
-    methods = [m for m in ["hc", "discop", "sparsamp", "ads"] if m in set(d.method)]
+    methods = [m for m in ["random", "hc", "discop", "sparsamp", "ads"] if m in set(d.method)]
     fig, axes = plt.subplots(1, 2, figsize=(11, 3.8))
     _grouped(axes[0], d, "ms_per_token_method", methods, models, fmt="{:.3g}")
     axes[0].set_yscale("log")
@@ -96,11 +100,11 @@ def fig_speed(res, out):
     axes[0].scatter(np.arange(len(models)), ref, marker="_", s=900, color="#191919", zorder=5, label="模型前向 (ms/token)")
     h, l = axes[0].get_legend_handles_labels()
     fig.legend(h, l, loc="lower center", ncol=len(l), bbox_to_anchor=(0.5, -0.06), fontsize=9)
-    _grouped(axes[1], d, "embed_bits_per_s", [m for m in methods if m != "hc"], models, fmt="{:.0f}")
+    _grouped(axes[1], d, "embed_bits_per_s", [m for m in methods if m not in ("hc", "random")], models, fmt="{:.0f}")
     axes[1].set_ylabel("端到端嵌入速度 (bit/s)")
     axes[1].set_title("端到端嵌入速度 (含模型前向)")
-    fig.suptitle(f"效率对比 (top-p = {d.top_p.iloc[0]})", y=1.02)
-    fig.savefig(os.path.join(out, "exp1_speed.png"))
+    fig.suptitle(f"效率对比 (top-p = {top_p})", y=1.02)
+    fig.savefig(os.path.join(out, f"exp1_speed_p{top_p}.png"))
     plt.close(fig)
 
 

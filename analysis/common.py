@@ -29,8 +29,8 @@ METHOD_COLOR = {
     "ads": "#00b894",
 }
 METHOD_ORDER = ["random", "hc", "discop", "discop_base", "sparsamp", "ads"]
-MODEL_LABEL = {"gpt2": "GPT-2", "qwen0.5b": "Qwen2.5-0.5B-Instruct",
-               "qwen1.5b": "Qwen2.5-1.5B-Instruct", "qwen7b": "Qwen2.5-7B-Instruct"}
+MODEL_LABEL = {"gpt2": "GPT-2", "qwen0.5b": "Qwen2.5-0.5B",
+               "qwen1.5b": "Qwen2.5-1.5B", "qwen7b": "Qwen2.5-7B"}
 
 
 def load(exp: str, results_dir: str = "results/raw", model: str = "*") -> List[Dict]:

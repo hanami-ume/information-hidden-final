@@ -6,3 +6,7 @@ results/quick/
 logs_equivalence.txt
 *.ipynb_checkpoints
 .DS_Store
+report/*.aux
+report/*.log
+report/*.out
+report/*.toc
