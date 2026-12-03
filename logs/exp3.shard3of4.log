@@ -1,0 +1,780 @@
+[exp3] qwen1.5b discop_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[load] qwen1.5b: Qwen/Qwen2.5-1.5B-Instruct
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+  10/50  19.2s/prompt  eta 12.8 min
+  20/50  18.7s/prompt  eta 9.3 min
+  30/50  18.5s/prompt  eta 6.2 min
+  40/50  18.4s/prompt  eta 3.1 min
+  50/50  18.3s/prompt  eta 0.0 min
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+  10/50  19.7s/prompt  eta 13.1 min
+  20/50  19.5s/prompt  eta 9.7 min
+  30/50  19.5s/prompt  eta 6.5 min
+  40/50  19.5s/prompt  eta 3.2 min
+  50/50  21.9s/prompt  eta 0.0 min
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+  10/50  18.2s/prompt  eta 12.2 min
+  20/50  18.0s/prompt  eta 9.0 min
+  30/50  18.1s/prompt  eta 6.0 min
+  40/50  18.1s/prompt  eta 3.0 min
+  50/50  18.0s/prompt  eta 0.0 min
+[exp3] qwen1.5b discop_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+  10/25  137.4s/prompt  eta 34.4 min
+  20/25  139.6s/prompt  eta 11.6 min
+  25/25  140.0s/prompt  eta 0.0 min
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+  10/25  94.2s/prompt  eta 23.5 min
+  20/25  100.0s/prompt  eta 8.3 min
+  25/25  102.0s/prompt  eta 0.0 min
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+  10/25  78.9s/prompt  eta 19.7 min
+  20/25  76.9s/prompt  eta 6.4 min
+  25/25  76.1s/prompt  eta 0.0 min
+[exp3] gpt2 discop_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[load] gpt2: openai-community/gpt2
+  10/50  8.6s/prompt  eta 5.7 min
+  20/50  8.3s/prompt  eta 4.1 min
+  30/50  8.3s/prompt  eta 2.8 min
+  40/50  8.4s/prompt  eta 1.4 min
+  50/50  8.4s/prompt  eta 0.0 min
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+  10/50  7.8s/prompt  eta 5.2 min
+  20/50  7.7s/prompt  eta 3.9 min
+  30/50  7.7s/prompt  eta 2.6 min
+  40/50  7.9s/prompt  eta 1.3 min
+  50/50  7.9s/prompt  eta 0.0 min
+[exp3] gpt2 ads_length9_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+  10/50  7.5s/prompt  eta 5.0 min
+  20/50  7.7s/prompt  eta 3.8 min
+  30/50  7.6s/prompt  eta 2.5 min
+  40/50  7.7s/prompt  eta 1.3 min
+  50/50  7.8s/prompt  eta 0.0 min
+[exp3] gpt2 discop_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+  10/25  48.3s/prompt  eta 12.1 min
+  20/25  47.2s/prompt  eta 3.9 min
+  25/25  47.4s/prompt  eta 0.0 min
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+  10/25  107.9s/prompt  eta 27.0 min
+  20/25  112.9s/prompt  eta 9.4 min
+  25/25  114.8s/prompt  eta 0.0 min
+[exp3] gpt2 ads_length9_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+  10/25  102.9s/prompt  eta 25.7 min
+  20/25  102.4s/prompt  eta 8.5 min
+  25/25  97.1s/prompt  eta 0.0 min
+[exp3] qwen7b discop_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[load] qwen7b: Qwen/Qwen2.5-7B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  5.62it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  6.89it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  7.68it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.34it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  7.73it/s]
+  10/50  22.5s/prompt  eta 15.0 min
+  20/50  21.1s/prompt  eta 10.5 min
+  30/50  20.7s/prompt  eta 6.9 min
+  40/50  20.5s/prompt  eta 3.4 min
+  50/50  20.2s/prompt  eta 0.0 min
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+  10/50  22.4s/prompt  eta 14.9 min
+  20/50  22.2s/prompt  eta 11.1 min
+  30/50  22.0s/prompt  eta 7.3 min
+  40/50  21.9s/prompt  eta 3.6 min
+  50/50  23.7s/prompt  eta 0.0 min
+[exp3] qwen7b ads_length9_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+  10/50  20.0s/prompt  eta 13.3 min
+  20/50  19.8s/prompt  eta 9.9 min
+  30/50  19.9s/prompt  eta 6.6 min
+  40/50  19.9s/prompt  eta 3.3 min
+  50/50  19.8s/prompt  eta 0.0 min
+[exp3] qwen7b discop_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+  10/25  138.4s/prompt  eta 34.6 min
+  20/25  137.7s/prompt  eta 11.5 min
+  25/25  138.1s/prompt  eta 0.0 min
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+  10/25  105.9s/prompt  eta 26.5 min
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 9 to do (16 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[load] qwen7b: Qwen/Qwen2.5-7B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 11.36it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.90it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 12.63it/s]
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+  9/9  95.7s/prompt  eta 0.0 min
+[exp3] qwen7b ads_length9_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+  10/25  74.3s/prompt  eta 18.6 min
+  20/25  74.0s/prompt  eta 6.2 min
+  25/25  74.4s/prompt  eta 0.0 min
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard3of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard3of4.jsonl.gz

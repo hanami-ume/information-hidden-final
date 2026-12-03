@@ -1,0 +1,10 @@
+/home/mengzhe/ancheng/information-hidden/third_party/sparsamp_official/sparsamp.py:28: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  context = torch.tensor(context[-1022:], device=device, dtype=torch.long)
+/home/mengzhe/ancheng/information-hidden/third_party/sparsamp_official/sparsamp.py:87: UserWarning: To copy construct from a tensor, it is recommended to use sourceTensor.clone().detach() or sourceTensor.clone().detach().requires_grad_(True), rather than torch.tensor(sourceTensor).
+  context = torch.tensor(context[-1022:], device=device, dtype=torch.long)
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+sparsamp_top_p1.0_block_size32 {'same_tokens': True, 'same_bits_encoder': True, 'same_bits_decoder': True, 'n_tokens': 103, 'n_bits': 608}
+sparsamp_top_p0.95_block_size64 {'same_tokens': True, 'same_bits_encoder': True, 'same_bits_decoder': True, 'n_tokens': 101, 'n_bits': 512}
+ads_length9 {'same_tokens': True, 'same_bits_encoder': True, 'same_bits_decoder': True, 'decoded_is_prefix': True, 'n_tokens': 100, 'n_bits': 295}
+ads_length12 {'same_tokens': True, 'same_bits_encoder': True, 'same_bits_decoder': True, 'decoded_is_prefix': True, 'n_tokens': 100, 'n_bits': 334}
+ALL EQUIVALENT

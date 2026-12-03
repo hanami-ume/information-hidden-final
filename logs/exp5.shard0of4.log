@@ -1,0 +1,82 @@
+[exp5] qwen1.5b sparsamp_block_size8_p1.0_t1.0_sparsamp_block: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/sparsamp_block_size8_p1.0_t1.0_sparsamp_block.shard0of4.jsonl.gz
+[load] qwen1.5b: Qwen/Qwen2.5-1.5B-Instruct
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+  10/25  37.9s/prompt  eta 9.5 min
+  20/25  42.8s/prompt  eta 3.6 min
+  25/25  43.3s/prompt  eta 0.0 min
+[exp5] qwen1.5b sparsamp_block_size16_p1.0_t1.0_sparsamp_block: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/sparsamp_block_size16_p1.0_t1.0_sparsamp_block.shard0of4.jsonl.gz
+  10/25  47.5s/prompt  eta 11.9 min
+  20/25  46.8s/prompt  eta 3.9 min
+  25/25  46.7s/prompt  eta 0.0 min
+[exp5] qwen1.5b sparsamp_block_size32_p1.0_t1.0_sparsamp_block: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/sparsamp_block_size32_p1.0_t1.0_sparsamp_block.shard0of4.jsonl.gz
+  10/25  47.8s/prompt  eta 11.9 min
+  20/25  57.0s/prompt  eta 4.8 min
+  25/25  54.1s/prompt  eta 0.0 min
+[exp5] qwen1.5b sparsamp_block_size64_p1.0_t1.0_sparsamp_block: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/sparsamp_block_size64_p1.0_t1.0_sparsamp_block.shard0of4.jsonl.gz
+  10/25  50.8s/prompt  eta 12.7 min
+  20/25  50.0s/prompt  eta 4.2 min
+  25/25  50.0s/prompt  eta 0.0 min
+[exp5] qwen1.5b ads_length4_p1.0_t1.0_ads_length: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/ads_length4_p1.0_t1.0_ads_length.shard0of4.jsonl.gz
+  10/25  35.8s/prompt  eta 8.9 min
+  20/25  36.2s/prompt  eta 3.0 min
+  25/25  36.4s/prompt  eta 0.0 min
+[exp5] qwen1.5b ads_length6_p1.0_t1.0_ads_length: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/ads_length6_p1.0_t1.0_ads_length.shard0of4.jsonl.gz
+  10/25  30.8s/prompt  eta 7.7 min
+  20/25  34.4s/prompt  eta 2.9 min
+  25/25  34.3s/prompt  eta 0.0 min
+[exp5] qwen1.5b ads_length9_p1.0_t1.0_ads_length: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/ads_length9_p1.0_t1.0_ads_length.shard0of4.jsonl.gz
+  10/25  35.4s/prompt  eta 8.9 min
+  20/25  35.9s/prompt  eta 3.0 min
+  25/25  36.1s/prompt  eta 0.0 min
+[exp5] qwen1.5b ads_length12_p1.0_t1.0_ads_length: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/ads_length12_p1.0_t1.0_ads_length.shard0of4.jsonl.gz
+  10/25  36.9s/prompt  eta 9.2 min
+  20/25  38.0s/prompt  eta 3.2 min
+  25/25  38.8s/prompt  eta 0.0 min
+[exp5] qwen1.5b ads_length15_p1.0_t1.0_ads_length: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/ads_length15_p1.0_t1.0_ads_length.shard0of4.jsonl.gz
+  10/25  45.5s/prompt  eta 11.4 min
+  20/25  44.2s/prompt  eta 3.7 min
+  25/25  39.9s/prompt  eta 0.0 min
+[exp5] qwen1.5b discop_p1.0_t0.7_temperature: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/discop_p1.0_t0.7_temperature.shard0of4.jsonl.gz
+  10/25  84.9s/prompt  eta 21.2 min
+  20/25  82.4s/prompt  eta 6.9 min
+  25/25  82.1s/prompt  eta 0.0 min
+[exp5] qwen1.5b sparsamp_block_size32_p1.0_t0.7_temperature: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/sparsamp_block_size32_p1.0_t0.7_temperature.shard0of4.jsonl.gz
+  10/25  50.8s/prompt  eta 12.7 min
+  20/25  51.1s/prompt  eta 4.3 min
+  25/25  52.0s/prompt  eta 0.0 min
+[exp5] qwen1.5b ads_length9_p1.0_t0.7_temperature: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/ads_length9_p1.0_t0.7_temperature.shard0of4.jsonl.gz
+  10/25  26.0s/prompt  eta 6.5 min
+  20/25  21.8s/prompt  eta 1.8 min
+  25/25  20.6s/prompt  eta 0.0 min
+[exp5] qwen1.5b discop_p1.0_t1.0_temperature: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/discop_p1.0_t1.0_temperature.shard0of4.jsonl.gz
+  10/25  81.9s/prompt  eta 20.5 min
+  20/25  81.1s/prompt  eta 6.8 min
+  25/25  81.2s/prompt  eta 0.0 min
+[exp5] qwen1.5b sparsamp_block_size32_p1.0_t1.0_temperature: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/sparsamp_block_size32_p1.0_t1.0_temperature.shard0of4.jsonl.gz
+  10/25  15.2s/prompt  eta 3.8 min
+  20/25  36.9s/prompt  eta 3.1 min
+  25/25  39.5s/prompt  eta 0.0 min
+[exp5] qwen1.5b ads_length9_p1.0_t1.0_temperature: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/ads_length9_p1.0_t1.0_temperature.shard0of4.jsonl.gz
+  10/25  18.2s/prompt  eta 4.5 min
+  20/25  17.0s/prompt  eta 1.4 min
+  25/25  17.0s/prompt  eta 0.0 min
+[exp5] qwen1.5b discop_p1.0_t1.3_temperature: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/discop_p1.0_t1.3_temperature.shard0of4.jsonl.gz
+  10/25  85.9s/prompt  eta 21.5 min
+  20/25  83.8s/prompt  eta 7.0 min
+  25/25  84.6s/prompt  eta 0.0 min
+[exp5] qwen1.5b sparsamp_block_size32_p1.0_t1.3_temperature: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/sparsamp_block_size32_p1.0_t1.3_temperature.shard0of4.jsonl.gz
+  10/25  14.3s/prompt  eta 3.6 min
+  20/25  25.6s/prompt  eta 2.1 min
+  25/25  29.1s/prompt  eta 0.0 min
+[exp5] qwen1.5b ads_length9_p1.0_t1.3_temperature: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/ads_length9_p1.0_t1.3_temperature.shard0of4.jsonl.gz
+  10/25  33.0s/prompt  eta 8.3 min
+  20/25  30.3s/prompt  eta 2.5 min
+  25/25  27.4s/prompt  eta 0.0 min
+[exp5] qwen1.5b discop_base_p1.0_t1.0_discop_variant: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/discop_base_p1.0_t1.0_discop_variant.shard0of4.jsonl.gz
+  10/25  16.3s/prompt  eta 4.1 min
+  20/25  16.0s/prompt  eta 1.3 min
+  25/25  15.9s/prompt  eta 0.0 min
+[exp5] qwen1.5b discop_p1.0_t1.0_discop_variant: 25 to do (0 done) -> results/raw/exp5/qwen1.5b/discop_p1.0_t1.0_discop_variant.shard0of4.jsonl.gz
+  10/25  80.8s/prompt  eta 20.2 min
+  20/25  80.6s/prompt  eta 6.7 min
+  25/25  80.0s/prompt  eta 0.0 min

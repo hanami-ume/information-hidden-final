@@ -1,0 +1,32 @@
+{
+  "sparsamp_top_p1.0_block_size32": {
+    "same_tokens": true,
+    "same_bits_encoder": true,
+    "same_bits_decoder": true,
+    "n_tokens": 40,
+    "n_bits": 192
+  },
+  "sparsamp_top_p0.95_block_size64": {
+    "same_tokens": true,
+    "same_bits_encoder": true,
+    "same_bits_decoder": true,
+    "n_tokens": 45,
+    "n_bits": 320
+  },
+  "ads_length9": {
+    "same_tokens": true,
+    "same_bits_encoder": true,
+    "same_bits_decoder": true,
+    "decoded_is_prefix": true,
+    "n_tokens": 40,
+    "n_bits": 109
+  },
+  "ads_length12": {
+    "same_tokens": true,
+    "same_bits_encoder": true,
+    "same_bits_decoder": true,
+    "decoded_is_prefix": true,
+    "n_tokens": 40,
+    "n_bits": 72
+  }
+}

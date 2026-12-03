@@ -1,0 +1,25 @@
+[exp4] qwen1.5b synthid_m30_n5_p1.0: 75 to do (0 done) -> results/raw/exp4/qwen1.5b/synthid_m30_n5_p1.0.shard0of4.jsonl.gz
+[load] qwen1.5b: Qwen/Qwen2.5-1.5B-Instruct
+'(ReadTimeoutError("HTTPSConnectionPool(host='hf-mirror.com', port=443): Read timed out. (read timeout=10)"), '(Request ID: 2335c869-2852-4df4-8d21-fd173d26da08)')' thrown while requesting HEAD https://hf-mirror.com/api/resolve-cache/models/Qwen/Qwen2.5-1.5B-Instruct/989aa7980e4cf806f80c7fef2b1adb7bc71aa306/config.json
+Retrying in 1s [Retry 1/5].
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+  10/75  30.3s/prompt  eta 32.8 min
+  20/75  32.7s/prompt  eta 30.0 min
+  30/75  36.4s/prompt  eta 27.3 min
+  40/75  36.2s/prompt  eta 21.1 min
+  50/75  35.2s/prompt  eta 14.7 min
+  60/75  35.3s/prompt  eta 8.8 min
+  70/75  35.3s/prompt  eta 2.9 min
+  75/75  35.0s/prompt  eta 0.0 min
+[exp4] qwen1.5b fragility_sparsamp_block_size32_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp4/qwen1.5b/fragility_sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  86.8s/prompt  eta 21.7 min
+  20/25  102.3s/prompt  eta 8.5 min
+  25/25  104.5s/prompt  eta 0.0 min
+[exp4] qwen1.5b fragility_ads_length9_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp4/qwen1.5b/fragility_ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  49.0s/prompt  eta 12.2 min
+  20/25  40.7s/prompt  eta 3.4 min
+  25/25  36.9s/prompt  eta 0.0 min
+[exp4] qwen1.5b fragility_discop_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp4/qwen1.5b/fragility_discop_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  323.0s/prompt  eta 80.8 min
+  20/25  319.4s/prompt  eta 26.6 min
+  25/25  318.6s/prompt  eta 0.0 min

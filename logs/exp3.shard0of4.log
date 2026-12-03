@@ -1,0 +1,156 @@
+[exp3] qwen1.5b discop_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[load] qwen1.5b: Qwen/Qwen2.5-1.5B-Instruct
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+  10/50  19.9s/prompt  eta 13.2 min
+  20/50  19.3s/prompt  eta 9.6 min
+  30/50  19.1s/prompt  eta 6.4 min
+  40/50  18.9s/prompt  eta 3.2 min
+  50/50  18.9s/prompt  eta 0.0 min
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+  10/50  35.9s/prompt  eta 23.9 min
+  20/50  28.2s/prompt  eta 14.1 min
+  30/50  25.3s/prompt  eta 8.4 min
+  40/50  24.1s/prompt  eta 4.0 min
+  50/50  23.2s/prompt  eta 0.0 min
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+  10/50  18.9s/prompt  eta 12.6 min
+  20/50  18.9s/prompt  eta 9.5 min
+  30/50  18.9s/prompt  eta 6.3 min
+  40/50  18.9s/prompt  eta 3.2 min
+  50/50  19.1s/prompt  eta 0.0 min
+[exp3] qwen1.5b discop_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  139.5s/prompt  eta 34.9 min
+  20/25  139.5s/prompt  eta 11.6 min
+  25/25  139.3s/prompt  eta 0.0 min
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  95.3s/prompt  eta 23.8 min
+  20/25  100.0s/prompt  eta 8.3 min
+  25/25  101.5s/prompt  eta 0.0 min
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  74.0s/prompt  eta 18.5 min
+  20/25  74.0s/prompt  eta 6.2 min
+  25/25  75.4s/prompt  eta 0.0 min
+[exp3] gpt2 discop_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[load] gpt2: openai-community/gpt2
+  10/50  8.4s/prompt  eta 5.6 min
+  20/50  8.3s/prompt  eta 4.2 min
+  30/50  8.2s/prompt  eta 2.7 min
+  40/50  8.2s/prompt  eta 1.4 min
+  50/50  8.2s/prompt  eta 0.0 min
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+  10/50  7.9s/prompt  eta 5.2 min
+  20/50  7.7s/prompt  eta 3.9 min
+  30/50  7.9s/prompt  eta 2.6 min
+  40/50  7.9s/prompt  eta 1.3 min
+  50/50  7.9s/prompt  eta 0.0 min
+[exp3] gpt2 ads_length9_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+  10/50  7.8s/prompt  eta 5.2 min
+  20/50  7.8s/prompt  eta 3.9 min
+  30/50  7.8s/prompt  eta 2.6 min
+  40/50  7.8s/prompt  eta 1.3 min
+  50/50  7.9s/prompt  eta 0.0 min
+[exp3] gpt2 discop_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  47.0s/prompt  eta 11.8 min
+  20/25  46.6s/prompt  eta 3.9 min
+  25/25  52.1s/prompt  eta 0.0 min
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  131.3s/prompt  eta 32.8 min
+  20/25  131.8s/prompt  eta 11.0 min
+  25/25  128.7s/prompt  eta 0.0 min
+[exp3] gpt2 ads_length9_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  103.9s/prompt  eta 26.0 min
+  20/25  93.9s/prompt  eta 7.8 min
+  25/25  78.8s/prompt  eta 0.0 min
+[exp3] qwen7b discop_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[load] qwen7b: Qwen/Qwen2.5-7B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00, 11.55it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.43it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00, 13.10it/s]
+  10/50  21.5s/prompt  eta 14.4 min
+  20/50  21.2s/prompt  eta 10.6 min
+  30/50  21.1s/prompt  eta 7.0 min
+  40/50  21.0s/prompt  eta 3.5 min
+  50/50  21.0s/prompt  eta 0.0 min
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+  10/50  24.7s/prompt  eta 16.5 min
+  20/50  24.1s/prompt  eta 12.1 min
+  30/50  23.8s/prompt  eta 7.9 min
+  40/50  23.5s/prompt  eta 3.9 min
+  50/50  23.3s/prompt  eta 0.0 min
+[exp3] qwen7b ads_length9_p0.95_t1.0: 50 to do (0 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+  10/50  20.8s/prompt  eta 13.9 min
+  20/50  20.9s/prompt  eta 10.4 min
+  30/50  20.9s/prompt  eta 7.0 min
+  40/50  20.9s/prompt  eta 3.5 min
+  50/50  21.1s/prompt  eta 0.0 min
+[exp3] qwen7b discop_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  139.8s/prompt  eta 34.9 min
+  20/25  140.0s/prompt  eta 11.7 min
+  25/25  140.1s/prompt  eta 0.0 min
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+  10/25  99.3s/prompt  eta 24.8 min
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 25 to do (0 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+[load] qwen7b: Qwen/Qwen2.5-7B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.66it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  8.87it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.78it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.53it/s]
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+  10/25  77.7s/prompt  eta 19.4 min
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 10 to do (15 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+[load] qwen7b: Qwen/Qwen2.5-7B-Instruct
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  7.39it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  9.26it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  9.28it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  9.09it/s]
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+[exp3] qwen1.5b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen1.5b/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/discop_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen1.5b ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen1.5b/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/gpt2/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/discop_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] gpt2 ads_length9_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/gpt2/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b discop_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/discop_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b ads_length9_p0.95_t1.0: 0 to do (50 done) -> results/raw/exp3/qwen7b/ads_length9_p0.95_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b discop_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/discop_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b sparsamp_block_size32_p1.0_t1.0: 0 to do (25 done) -> results/raw/exp3/qwen7b/sparsamp_block_size32_p1.0_t1.0.shard0of4.jsonl.gz
+[exp3] qwen7b ads_length9_p1.0_t1.0: 9 to do (16 done) -> results/raw/exp3/qwen7b/ads_length9_p1.0_t1.0.shard0of4.jsonl.gz
+[load] qwen7b: Qwen/Qwen2.5-7B-Instruct
+'(ReadTimeoutError("HTTPSConnectionPool(host='hf-mirror.com', port=443): Read timed out. (read timeout=10)"), '(Request ID: a7a6ded5-a9c8-4546-9ff4-7c6523d21742)')' thrown while requesting HEAD https://hf-mirror.com/Qwen/Qwen2.5-7B-Instruct/resolve/main/tokenizer_config.json
+Retrying in 1s [Retry 1/5].
+Loading checkpoint shards:   0%|          | 0/4 [00:00<?, ?it/s]Loading checkpoint shards:  25%|██▌       | 1/4 [00:00<00:00,  8.38it/s]Loading checkpoint shards:  50%|█████     | 2/4 [00:00<00:00,  8.57it/s]Loading checkpoint shards:  75%|███████▌  | 3/4 [00:00<00:00,  9.05it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.69it/s]Loading checkpoint shards: 100%|██████████| 4/4 [00:00<00:00,  8.70it/s]
+We detected that you are passing `past_key_values` as a tuple of tuples. This is deprecated and will be removed in v4.47. Please convert your cache or use an appropriate `Cache` class (https://huggingface.co/docs/transformers/kv_cache#legacy-cache-format)
+  9/9  73.9s/prompt  eta 0.0 min

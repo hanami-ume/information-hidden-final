@@ -1,0 +1,54 @@
+[2026-12-02 18:11:06] === Step 1: Finishing exp3 shard 0/4 on GPU 4 ===
+[2026-12-02 18:22:13] exp3 is 100% complete!
+[2026-12-02 18:22:13] === Step 2: Running exp4 4-shard parallel (GPUs 4, 5, 6, 7) ===
+[2026-12-02 22:23:12] exp4 is 100% complete!
+[2026-12-02 22:23:12] === Step 3: Running exp5 4-shard parallel (GPUs 4, 5, 6, 7) ===
+[2026-12-03 04:44:35] exp5 is 100% complete!
+[2026-12-03 04:44:35] === Step 4: Running Analysis & Visualizations ===
+[ok] exp1_main: 30 rows
+[ok] exp3_ambiguity: 18 rows
+[ok] exp4_watermark_detection: 7 rows
+[ok] exp4_watermark_robustness: 8 rows
+[ok] exp4_stego_fragility: 21 rows
+[ok] exp5_sweeps: 20 rows
+wrote /home/mengzhe/ancheng/information-hidden/results/summary/summary.md
+   model  top_p   method  n_texts  n_tokens  mean_surprisal  mean_entropy  mean_s_minus_H  s_minus_H_tstat  ks_stat_vs_cover  ks_p_vs_cover  n_pairs  feat_acc  feat_auc  text_acc  text_auc
+    gpt2  0.950      ads      200     40000           5.119         5.109           0.009            0.609             0.011          0.020  200.000     0.493     0.501     0.500     0.493
+    gpt2  0.950   discop      200     40000           5.085         5.084           0.001            0.087             0.006          0.477  200.000     0.505     0.520     0.537     0.529
+    gpt2  0.950       hc      200     40000           3.048         4.471          -1.423         -135.287             0.326          0.000  200.000     0.997     0.996     0.912     0.966
+    gpt2  0.950   random      200     40000           5.054         5.069          -0.016           -1.064               NaN            NaN      NaN       NaN       NaN       NaN       NaN
+    gpt2  0.950 sparsamp      200     40639           5.171         5.150           0.021            1.403             0.015          0.000  200.000     0.525     0.529     0.562     0.583
+    gpt2  1.000      ads      200     40000           6.031         6.019           0.013            0.652             0.006          0.561  200.000     0.472     0.461     0.555     0.546
+    gpt2  1.000   discop      100     20000           6.059         6.031           0.028            1.022             0.009          0.261  100.000     0.520     0.505     0.560     0.554
+    gpt2  1.000       hc      200     40000           3.386         5.084          -1.699         -116.231             0.365          0.000  200.000     1.000     1.000     0.953     0.986
+    gpt2  1.000   random      200     40000           6.048         6.053          -0.006           -0.292               NaN            NaN      NaN       NaN       NaN       NaN       NaN
+    gpt2  1.000 sparsamp      200     40664           5.975         5.992          -0.017           -0.879             0.013          0.001  200.000     0.518     0.514     0.497     0.466
+qwen1.5b  0.950      ads      200     40000           1.318         1.317           0.001            0.108             0.005          0.709  200.000     0.455     0.438     0.518     0.526
+qwen1.5b  0.950   discop      200     40000           1.303         1.309          -0.006           -0.983             0.007          0.219  200.000     0.510     0.491     0.512     0.531
+qwen1.5b  0.950       hc      200     40000           1.715         1.417           0.298           35.496             0.144          0.000  200.000     0.972     0.999     0.570     0.557
+qwen1.5b  0.950   random      200     40000           1.345         1.334           0.011            1.676               NaN            NaN      NaN       NaN       NaN       NaN       NaN
+qwen1.5b  0.950 sparsamp      200     46250           1.171         1.170           0.001            0.156             0.061          0.000  200.000     0.455     0.440     0.505     0.524
+qwen1.5b  1.000      ads      200     40000           1.897         1.889           0.007            0.691             0.004          0.964  200.000     0.537     0.543     0.485     0.478
+qwen1.5b  1.000   discop      100     20000           1.854         1.864          -0.011           -0.725             0.010          0.157  100.000     0.510     0.490     0.485     0.477
+qwen1.5b  1.000       hc      200     40000           3.055         2.628           0.427           24.675             0.285          0.000  200.000     0.997     0.998     0.690     0.753
+qwen1.5b  1.000   random      200     40000           1.887         1.898          -0.011           -1.068               NaN            NaN      NaN       NaN       NaN       NaN       NaN
+qwen1.5b  1.000 sparsamp      200     44298           1.789         1.795          -0.005           -0.552             0.054          0.000  200.000     0.510     0.509     0.505     0.500
+  qwen7b  0.950      ads      200     40000           0.895         0.895          -0.000           -0.017             0.005          0.596  200.000     0.492     0.518     0.475     0.472
+  qwen7b  0.950   discop      200     40000           0.909         0.912          -0.003           -0.689             0.011          0.013  200.000     0.523     0.524     0.468     0.459
+  qwen7b  0.950       hc      200     40000           1.274         0.922           0.352           48.121             0.115          0.000  200.000     0.972     0.986     0.510     0.534
+  qwen7b  0.950   random      200     40000           0.897         0.887           0.011            2.153               NaN            NaN      NaN       NaN       NaN       NaN       NaN
+  qwen7b  0.950 sparsamp      200     44348           0.893         0.896          -0.003           -0.630             0.005          0.607  200.000     0.542     0.545     0.515     0.504
+  qwen7b  1.000      ads      200     40000           1.153         1.143           0.010            1.237             0.008          0.166  200.000     0.487     0.430     0.525     0.528
+  qwen7b  1.000   discop      100     20000           1.156         1.145           0.012            1.067             0.012          0.035  100.000     0.405     0.409     0.550     0.542
+  qwen7b  1.000       hc      200     40000           3.595         1.613           1.983           77.862             0.334          0.000  200.000     0.997     1.000     0.720     0.810
+  qwen7b  1.000   random      200     40000           1.158         1.148           0.011            1.378               NaN            NaN      NaN       NaN       NaN       NaN       NaN
+  qwen7b  1.000 sparsamp      200     43054           1.139         1.130           0.010            1.286             0.010          0.042  200.000     0.512     0.503     0.512     0.517
+[ok] fig_capacity
+[ok] fig_speed
+[ok] fig_entropy_vs_bits
+[ok] fig_security
+[ok] fig_ambiguity
+[ok] fig_watermark
+[ok] fig_sweeps
+figures in /home/mengzhe/ancheng/information-hidden/figures
+[2026-12-03 04:47:52] === ALL FINISHED SUCCESSFULLY! ===
