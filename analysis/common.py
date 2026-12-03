@@ -13,7 +13,7 @@ METHOD_LABEL = {
     "random": "随机采样(载体)",
     "hc": "HC(非安全基线)",
     "discop": "Discop",
-    "discop_base": "Discop(无递归)",
+    "discop_base": "Discop 基本版",
     "sparsamp": "SparSamp",
     "ads": "ADS",
 }

@@ -242,7 +242,7 @@ def fig_watermark(res, out):
     if frag is not None and len(frag):
         for m, g in frag.groupby("method"):
             axes[1].plot(g.rate, g["success"], marker="^", ms=6, color=METHOD_COLOR.get(m, "#666"),
-                         label=f"隐写 {METHOD_LABEL.get(m, m)}: 完整提取率", ls="--")
+                         label=f"隐写 {METHOD_LABEL.get(m, m)}: 提取成功率", ls="--")
             axes[1].plot(g.rate, g["correct_prefix_frac"], marker="v", ms=5, color=METHOD_COLOR.get(m, "#666"),
                          label=f"隐写 {METHOD_LABEL.get(m, m)}: 正确前缀比例", ls=":", lw=1.4)
     axes[1].set_xlabel("随机替换的 token 比例")
